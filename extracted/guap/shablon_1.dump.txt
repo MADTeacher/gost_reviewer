@@ -1,0 +1,575 @@
+##### shablon_1.dotx
+## meta: {'TotalTime': '0', 'Pages': '15', 'Words': '2079', 'Application': 'Microsoft Office Word', 'AppVersion': '16.0000', 'core_title': None, 'core_creator': 'MAK', 'core_lastModifiedBy': 'MAK', 'core_revision': '2', 'core_created': '2026-10-09T08:21:00Z', 'core_modified': '2026-10-09T08:21:00Z'}
+## docDefaults: {'r': {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0}, 'p': {'after_pt': 80.0, 'line': '1.08'}}
+## styles
+  [character] '10' name='Заголовок 1 Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'caps': True, 'color': '000000'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] '12' name='Неразрешенное упоминание1' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'color': '605E5C', 'shd_fill': 'E1DFDD'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] '20' name='Заголовок 2 Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] '30' name='Заголовок 3 Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'UnresolvedMention' name='Unresolved Mention' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'color': '605E5C', 'shd_fill': 'E1DFDD'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'a3' name='Default Paragraph Font' DEFAULT based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'a6' name='Emphasis' quick based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'i': True}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'a8' name='Заголовок Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aa' name='Верхний колонтитул Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'ac' name='Нижний колонтитул Знак' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'af0' name='Текст выноски Знак' based=a3 next=None
+      r: {'font': ('Segoe UI', 'Segoe UI', 'Segoe UI', None, None), 'size': 9.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'af1' name='annotation reference' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 8.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'af3' name='Текст примечания Знак' based=a3 next=None
+      r: {'font': ('Arial', 'Arial', 'Times New Roman', None, None), 'size': 10.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'af6' name='Тема примечания Знак' based=af3 next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', None, None), 'size': 10.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aff' name='Hyperlink' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'color': '0563C1', 'u': True}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aff0' name='Placeholder Text' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'color': '808080'}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aff1' name='FollowedHyperlink' based=a3 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'color': '954F72', 'u': True}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aff3' name='Основной текст Знак' based=a3 next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [character] 'aff7' name='Курсив' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0, 'i': True}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [numbering] 'a5' name='No List' DEFAULT based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [paragraph] '-' name='Таблица - список нумерованный со скобкой' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', None, None), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'left_cm': 0.55, 'hanging_cm': 0.55, 'numId': '', 'ilvl': '0', 'tabs': [('left', '314')]}
+  [paragraph] '-0' name='Таблица - список маркированный' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', None, None), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'left_cm': 0.65, 'hanging_cm': 0.6, 'numId': '', 'ilvl': '0', 'tabs': [('left', '340')]}
+  [paragraph] '-1' name='Титул - текст' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'widowControl': False}
+  [paragraph] '-10' name='Титул - шапка 1' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'char_spacing': '-6'}
+      p: {'after_pt': 60.0, 'line': '1', 'align': 'center'}
+  [paragraph] '-2' name='Титул - шапка 2' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'char_spacing': '-6'}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center'}
+  [paragraph] '-3' name='Титул - название кафедры' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0, 'caps': True}
+      p: {'after_pt': 720.0, 'line': '1', 'align': 'center', 'before_pt': 240.0, 'widowControl': False}
+  [paragraph] '-4' name='Титул - боковые заголовки' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 60.0, 'line': '1', 'before_pt': 60.0, 'widowControl': False}
+  [paragraph] '-5' name='Титул - заголовок' quick based=a2 next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'firstLine_cm': 0.0, 'before_pt': 360.0, 'widowControl': False}
+  [paragraph] '-6' name='Титул - дата' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'after_pt': 80.0, 'line': '1', 'align': 'center', 'before_pt': 600.0, 'widowControl': False}
+  [paragraph] '-7' name='Титул - название работы' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0, 'caps': True}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center'}
+  [paragraph] '-8' name='Титул - название дисциплины' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'before_pt': 50.0, 'widowControl': False}
+  [paragraph] '1' name='heading 1' based=None next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'caps': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'center', 'outline': 0, 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] '11' name='toc 1' based=a2 next=a2
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 50.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 0.0, 'tabs': [('right', '9345')]}
+  [paragraph] '2' name='heading 2' quick based=a2 next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000'}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'left', 'firstLine_cm': 1.25, 'outline': 1, 'keepNext': True, 'keepLines': True}
+  [paragraph] '21' name='toc 2' based=a2 next=a2
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 50.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 0.0, 'left_cm': 0.42, 'tabs': [('right', '9345')]}
+  [paragraph] '3' name='heading 3' quick based=a2 next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000'}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'center', 'firstLine_cm': 0.0, 'outline': 2, 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] '31' name='toc 3' based=a2 next=a2
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 50.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 0.0, 'left_cm': 0.85, 'tabs': [('right', '9345')]}
+  [paragraph] 'a' name='Список нумерованный со скобкой' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'numId': '', 'ilvl': '0'}
+  [paragraph] 'a0' name='Список маркированный' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'left_cm': 0.0, 'firstLine_cm': 1.25, 'numId': '', 'ilvl': '0', 'tabs': [('left', '1049')]}
+  [paragraph] 'a1' name='Список нумерованный' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'numId': '', 'ilvl': '', 'tabs': [('clear', '1758'), ('num', '1843')]}
+  [paragraph] 'a2' name='Normal' DEFAULT quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 1.25}
+  [paragraph] 'a7' name='Title' quick based=a2 next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'center', 'firstLine_cm': 0.0, 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'a9' name='header' based=a2 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'both', 'firstLine_cm': 1.25, 'tabs': [('center', '4677'), ('right', '9355')]}
+  [paragraph] 'ab' name='footer' based=a2 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'firstLine_cm': 0.0, 'tabs': [('center', '4677'), ('right', '9355')]}
+  [paragraph] 'ad' name='Заголовок пункта' quick based=None next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 1.25, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'ae' name='Таблица' quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', None, None), 'size': 12.0}
+      p: {'after_pt': 60.0, 'line': '1', 'align': 'center'}
+  [paragraph] 'af' name='Balloon Text' based=a2 next=None
+      r: {'font': ('Segoe UI', 'Segoe UI', 'Segoe UI', None, None), 'size': 9.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'both', 'firstLine_cm': 1.25}
+  [paragraph] 'af2' name='annotation text' based=None next=None
+      r: {'font': ('Arial', 'Arial', 'Times New Roman', None, None), 'size': 10.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [paragraph] 'af5' name='annotation subject' based=af2 next=af2
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 10.0}
+      p: {'after_pt': 80.0, 'line': '1.08', 'tabs': [('left', '1276'), ('left', '1701')]}
+  [paragraph] 'af7' name='Заголовок раздела' quick based=None next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 1.25, 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'af8' name='Структурный элемент (без содержания)' quick based=None next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'caps': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'center', 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'af9' name='Структурный элемент (содержание)' quick based=None next=None
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'caps': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 60.0, 'line': '1.5', 'align': 'center', 'pageBreakBefore': True, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'afa' name='Заголовок подраздела' quick based=None next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'before_pt': 60.0, 'firstLine_cm': 1.25, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'afb' name='caption' quick based=a2 next=a2
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 60.0, 'line': '1', 'align': 'left', 'firstLine_cm': 0.0, 'before_pt': 60.0, 'keepNext': True}
+  [paragraph] 'afc' name='Рисунок' quick based=a2 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 120.0, 'line': '1', 'align': 'center', 'firstLine_cm': 0.0, 'before_pt': 60.0, 'keepNext': True}
+  [paragraph] 'afd' name='Примечание' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 80.0, 'line': '1.5', 'before_pt': 60.0, 'firstLine_cm': 1.25}
+  [paragraph] 'afe' name='Подрисуночный текст' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0}
+      p: {'after_pt': 60.0, 'line': '1', 'align': 'center'}
+  [paragraph] 'aff2' name='Body Text' quick based=a2 next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 1.25, 'widowControl': False}
+  [paragraph] 'aff4' name='Заголовок приложения' quick based=None next=a2
+      r: {'font': (None, None, None, None, 'majorHAnsi'), 'size': 12.0, 'b': True, 'color': '000000', 'shd_fill': 'FFFFFF'}
+      p: {'after_pt': 240.0, 'line': '1.08', 'align': 'center'}
+  [paragraph] 'aff5' name='Заголовок раздела приложения' quick based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1.5', 'firstLine_cm': 1.25, 'keepNext': True, 'keepLines': True}
+  [paragraph] 'aff6' name='Заголовок подраздела приложения' quick based=a2 next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 12.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1.5', 'align': 'both', 'firstLine_cm': 1.25, 'before_pt': 60.0}
+  [table] 'a4' name='Normal Table' DEFAULT based=None next=None
+      r: {'font': (None, None, None, None, 'minorHAnsi'), 'size': 11.0}
+      p: {'after_pt': 80.0, 'line': '1.08'}
+  [table] 'af4' name='Table Grid' based=a4 next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', None, None), 'size': 14.0}
+      p: {'after_pt': 0.0, 'line': '1'}
+## numbering
+  numId=1 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=2 -> abstract=9: lvl0: bullet ''
+  numId=3 -> abstract=7: lvl0: bullet ''
+  numId=4 -> abstract=6: lvl0: bullet ''
+  numId=5 -> abstract=5: lvl0: bullet ''
+  numId=6 -> abstract=4: lvl0: bullet ''
+  numId=7 -> abstract=8: lvl0: decimal '%1.'
+  numId=8 -> abstract=3: lvl0: decimal '%1.'
+  numId=9 -> abstract=2: lvl0: decimal '%1.'
+  numId=10 -> abstract=1: lvl0: decimal '%1.'
+  numId=11 -> abstract=0: lvl0: decimal '%1.'
+  numId=12 -> abstract=27: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=13 -> abstract=24: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=14 -> abstract=14: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=15 -> abstract=11: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=16 -> abstract=23: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=17 -> abstract=25: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=18 -> abstract=19: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=19 -> abstract=10: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=20 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=21 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=22 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=23 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=24 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=25 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=26 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=27 -> abstract=17: lvl0: bullet ''; lvl1: bullet 'o'; lvl2: bullet ''; lvl3: bullet ''; lvl4: bullet 'o'; lvl5: bullet ''; lvl6: bullet ''; lvl7: bullet 'o'; lvl8: bullet ''
+  numId=28 -> abstract=21: lvl0: bullet '—' style=a0; lvl1: bullet 'o'; lvl2: bullet ''; lvl3: bullet ''; lvl4: bullet 'o'; lvl5: bullet ''; lvl6: bullet ''; lvl7: bullet 'o'; lvl8: bullet ''
+  numId=29 -> abstract=16: lvl0: decimal '%1)'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=30 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=31 -> abstract=18: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=32 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=33 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=34 -> abstract=16: lvl0: decimal '%1)'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=35 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=36 -> abstract=30: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=37 -> abstract=28: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=38 -> abstract=12: lvl0: decimal '%1)' style=-; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=39 -> abstract=29: lvl0: bullet '—' style=-0; lvl1: bullet 'o'; lvl2: bullet ''; lvl3: bullet ''; lvl4: bullet 'o'; lvl5: bullet ''; lvl6: bullet ''; lvl7: bullet 'o'; lvl8: bullet ''
+  numId=40 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=41 -> abstract=15: lvl0: decimal '%1.'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=42 -> abstract=26: lvl0: decimal '%1.'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=43 -> abstract=16: lvl0: decimal '%1)'; lvl1: decimal '%1.%2'; lvl2: decimal '%1.%2.%3'; lvl3: decimal '%1.%2.%3.%4'; lvl4: decimal '%1.%2.%3.%4.%5'; lvl5: decimal '%1.%2.%3.%4.%5.%6'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9'
+  numId=44 -> abstract=22: lvl0: decimal '%1.'; lvl1: russianLower '%2)'; lvl2: bullet '—' style=a1; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=45 -> abstract=13: lvl0: decimal '%1)' style=a; lvl1: lowerLetter '%2)'; lvl2: lowerRoman '%3)'; lvl3: decimal '(%4)'; lvl4: lowerLetter '(%5)'; lvl5: lowerRoman '(%6)'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=46 -> abstract=13: lvl0: decimal '%1)' style=a; lvl1: lowerLetter '%2)'; lvl2: lowerRoman '%3)'; lvl3: decimal '(%4)'; lvl4: lowerLetter '(%5)'; lvl5: lowerRoman '(%6)'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=47 -> abstract=22: lvl0: decimal '%1.'; lvl1: russianLower '%2)'; lvl2: bullet '—' style=a1; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=48 -> abstract=22: lvl0: decimal '%1.'; lvl1: russianLower '%2)'; lvl2: bullet '—' style=a1; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=49 -> abstract=20: lvl0: decimal '%1.'; lvl1: russianLower '%2)'; lvl2: bullet '–'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=50 -> abstract=22: lvl0: decimal '%1.'; lvl1: russianLower '%2)'; lvl2: bullet '—' style=a1; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+## body
+  #0000 [Титул - шапка 1] 'МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ'
+         runs=Times New Roman 12.0pt -×61
+  #0001 [Титул - шапка 2] 'Федеральное государственное автономное образовательное учреждение высшего образования'
+         runs=Times New Roman 12.0pt -×85
+  #0002 [Титул - шапка 2] '«Санкт-Петербургский государственный университет аэрокосмического приборостроения»'
+         runs=Times New Roman 12.0pt -×82
+  #0003 [Титул - название кафедры] 'кАФЕДРА № номер'
+         runs=minorHAnsi 12.0pt -×13
+  #0004 [Титул - боковые заголовки] 'ОТЧЕТ \\nЗАЩИЩЕН С ОЦЕНКОЙ'
+         runs=minorHAnsi 12.0pt -×22
+  #0005 [Титул - боковые заголовки] 'ПРЕПОДАВАТЕЛЬ'
+         runs=minorHAnsi 12.0pt -×13
+  #0006 [TABLE 2x5 style=None] first row: 'название /  / подпись, дата /  / И.О.\xa0Фамилия'
+  #0007 [Титул - заголовок] 'ОТЧЕТ О ЛАБОРАТОРНОЙ РАБОТЕ'
+         runs=Times New Roman 14.0pt -×24
+  #0008 [TABLE 2x1 style=None] first row: 'Название работы (без кавычек)'
+  #0015 [Титул - боковые заголовки] 'РАБОТУ ВЫПОЛНИЛ'
+         runs=minorHAnsi 12.0pt -×8, Times New Roman 12.0pt -×6
+  #0016 [TABLE 2x6 style=None] first row: 'Студент гр. № / номер /  / подпись, дата /  / И.О.\xa0Фамилия'
+  #0017 [Титул - дата] 'Санкт-Петербург 20__'
+         runs=Times New Roman 12.0pt -×20
+  #0018 [Body Text] ''
+         SECTION-BREAK {'page_cm': (21.0, 29.7), 'orient': 'portrait', 'margins_cm': {'top': 2.0, 'right': 1.5, 'bottom': 2.0, 'left': 3.0}, 'header_footer_cm': (1.25, 1.25), 'titlePg': True, 'refs': [('footerReference', 'default', 'rId10')]}
+  #0019 [Титул - шапка 1] '<<rendered page break>>МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ'
+         runs=Times New Roman 12.0pt -×61
+  #0020 [Титул - шапка 2] 'Федеральное государственное автономное образовательное учреждение высшего образования'
+         runs=Times New Roman 12.0pt -×85
+  #0021 [Титул - шапка 2] '«Санкт-Петербургский государственный университет аэрокосмического приборостроения»'
+         runs=Times New Roman 12.0pt -×82
+  #0022 [Титул - название кафедры] 'кАФЕДРА нАЗВАНИЕ'
+         runs=minorHAnsi 12.0pt -×15
+  #0023 [Титул - боковые заголовки] 'КУРСОВАЯ РАБОТА (ПРОЕКТ) \\nЗАЩИЩЕНА С ОЦЕНКОЙ'
+         runs=minorHAnsi 12.0pt -×42
+  #0024 [Титул - боковые заголовки] 'РУКОВОДИТЕЛЬ'
+         runs=minorHAnsi 12.0pt -×12
+  #0025 [TABLE 2x5 style=None] first row: 'название /  / подпись, дата /  / И.О.\xa0Фамилия'
+  #0026 [Титул - заголовок] 'ПОЯСНИТЕЛЬНАЯ ЗАПИСКА\\nК КУРСОВОЙ РАБОТЕ'
+         runs=Times New Roman 14.0pt -×38
+  #0027 [TABLE 2x1 style=None] first row: 'Название работы (без кавычек)'
+  #0033 [Титул - боковые заголовки] 'РАБОТУ ВЫПОЛНИЛ'
+         runs=minorHAnsi 12.0pt -×8, Times New Roman 12.0pt -×6
+  #0034 [TABLE 2x6 style=None] first row: 'Студент гр. № / номер /  / подпись, дата /  / И.О.\xa0Фамилия'
+  #0035 [Титул - дата] 'Санкт-Петербург 20__'
+         runs=Times New Roman 12.0pt -×20
+  #0036 [Структурный элемент (без содержания)] '<<rendered page break>>СОДЕРЖАНИЕ'
+         runs=majorHAnsi 12.0pt B×10
+  #0038 [Структурный элемент (без содержания)] '<<rendered page break>>ТЕРМИНЫ И\xa0ОПРЕДЕЛЕНИЯ'
+         runs=majorHAnsi 12.0pt B×21
+  #0039 [TABLE 20x2 style=af4] first row: 'Термин / определение'
+  #0040 [Normal] ''
+         p-direct={'left_cm': 1.25, 'firstLine_cm': 0.0}
+  #0041 [Структурный элемент (без содержания)] '<<rendered page break>>ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И\xa0ОБОЗНАЧЕНИЙ'
+         runs=majorHAnsi 12.0pt B×33
+  #0042 [TABLE 22x2 style=af4] first row: 'Обозначение / расшифровка'
+  #0044 [Структурный элемент (содержание)] '<<rendered page break>>Введение'
+         runs=majorHAnsi 12.0pt B×8
+  #0045 [Body Text] 'Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. Текст введения. '
+         runs=Times New Roman 12.0pt -×415
+  #0046 [Заголовок раздела] '<<rendered page break>>1\xa0Заголовок раздела (оформление текста, добавление формул)'
+         runs=majorHAnsi 12.0pt B×57
+  #0047 [Заголовок подраздела] '1.1\xa0Заголовок подраздела'
+         runs=majorHAnsi 12.0pt B×23
+  #0048 [Body Text] 'Текст подраздела:'
+         runs=Times New Roman 12.0pt -×16
+  #0049 [Список нумерованный] 'Список нумерованный.'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×20
+  #0050 [Список нумерованный] 'Список нумерованный.'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×20
+  #0051 [Список нумерованный] 'Список нумерованный.'
+         runs=minorHAnsi 12.0pt -×20
+  #0052 [Заголовок подраздела] '1.2\xa0Заголовок подраздела'
+         runs=majorHAnsi 12.0pt B×23
+  #0053 [Body Text] 'Текст подраздела:'
+         runs=Times New Roman 12.0pt -×16
+  #0054 [Список маркированный] 'список маркированный;'
+         runs=minorHAnsi 12.0pt -×21
+  #0055 [Список маркированный] 'список маркированный;'
+         runs=minorHAnsi 12.0pt -×21
+  #0056 [Список маркированный] 'список маркированный.'
+         runs=minorHAnsi 12.0pt -×21
+  #0057 [Заголовок подраздела] '1.3\xa0Заголовок подраздела'
+         runs=majorHAnsi 12.0pt B×23
+  #0058 [Body Text] 'Текст подраздела:'
+         runs=Times New Roman 12.0pt -×16
+  #0059 [Список нумерованный со скобкой] 'список нумерованный;'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×20
+  #0060 [Список нумерованный со скобкой] 'список нумерованный;'
+         runs=minorHAnsi 12.0pt -×20
+  #0061 [Список нумерованный со скобкой] 'список нумерованный.'
+         runs=minorHAnsi 12.0pt -×20
+  #0062 [Заголовок подраздела] '1.4 Добавление формул'
+         runs=majorHAnsi 12.0pt B×21
+  #0063 [Normal] 'Чтобы добавить в текст математические формулы используйте встроенные возможности Microsoft Word — вкладка «Вставка\xa0/\xa0Уравнение».'
+         runs=minorHAnsi 12.0pt -×122
+  #0064 [Normal] '<<OMATH>>π2+e-iωt=x'
+  #0066 [Normal] 'Либо можно воспользоваться специальным плагином MathType — это плагин для Microsoft Word, который добавляет вкладку на ленту с дополнительными возможностями для'
+         runs=minorHAnsi 12.0pt -×304
+  #0072 [Заголовок раздела] '<<rendered page break>>2\xa0Заголовок раздела (оформление таблиц)'
+         runs=majorHAnsi 12.0pt B×38
+  #0073 [Заголовок подраздела] '2.1\xa0Заголовок подраздела'
+         runs=majorHAnsi 12.0pt B×23
+  #0074 [Заголовок пункта] '2.1.1\xa0Заголовок пункта'
+         runs=majorHAnsi 12.0pt -×21
+  #0075 [Заголовок пункта] '2.1.2\xa0Заголовок пункта'
+         runs=majorHAnsi 12.0pt -×21
+  #0076 [Body Text] 'Текст пункта (текст перед таблицей должен содержать ссылку на нее).'
+         runs=Times New Roman 12.0pt -×62
+  #0077 [caption] 'Таблица <<FLD SEQ Таблица \\* ARABIC>>1 — Название таблицы'
+         runs=minorHAnsi 12.0pt -×25
+         fields=['SEQ Таблица \\* ARABIC']
+  #0078 [TABLE 3x4 style=af4] first row: 'Заголовок столбца 1 / Заголовок столбца 2 / Заголовок столбца 3 / Заголовок столбца 4'
+  #0079 [Примечание] 'Примечание — Текст примечания.'
+         runs=minorHAnsi 12.0pt -×29
+  #0080 [Заголовок пункта] '2.1.3 Заголовок пункта'
+         runs=majorHAnsi 12.0pt -×21
+  #0081 [Body Text] 'Текст пункта (текст перед таблицей должен содержать ссылку на нее).'
+         runs=Times New Roman 12.0pt -×65
+  #0082 [caption] 'Таблица <<FLD SEQ Таблица \\* ARABIC>>2 — Название таблицы'
+         runs=minorHAnsi 12.0pt -×25
+         fields=['SEQ Таблица \\* ARABIC']
+  #0083 [TABLE 3x4 style=af4] first row: 'Заголовок столбца 1 / Заголовок столбца 2 / Заголовок столбца 3 / Заголовок столбца 4'
+  #0084 [Примечание] 'Примечания'
+         runs=minorHAnsi 12.0pt -×10
+  #0085 [Примечание] '1 Текст примечания.'
+         runs=minorHAnsi 12.0pt -×18
+  #0086 [Примечание] '2 Текст примечания.'
+         runs=minorHAnsi 12.0pt -×18
+  #0087 [Заголовок раздела] '<<rendered page break>>3\xa0Заголовок раздела (оформление рисунков)'
+         runs=majorHAnsi 12.0pt B×40
+  #0088 [Заголовок подраздела] '3.1 Заголовок подраздела'
+         runs=majorHAnsi 12.0pt B×23
+  #0089 [Body Text] '3.1.1 Текст пункта без заголовка.'
+         runs=Times New Roman 12.0pt -×31
+  #0090 [Body Text] '3.1.1.1\xa0Текст подпункта (текст перед рисунком должен содержать ссылку на него).'
+         runs=Times New Roman 12.0pt -×76
+  #0091 [Рисунок] '<<DRAWING>>'
+  #0092 [Подрисуночный текст] 'Подрисуночный текст.'
+         runs=minorHAnsi 12.0pt -×20
+  #0093 [Рисунок] 'Рисунок <<FLD SEQ Рисунок \\* ARABIC>>1 — Название рисунка'
+         runs=minorHAnsi 12.0pt -×25
+         fields=['SEQ Рисунок \\* ARABIC']
+  #0095 [Структурный элемент (содержание)] '<<rendered page break>>Заключение'
+         runs=majorHAnsi 12.0pt B×10
+  #0096 [Body Text] 'Текст заключения. Текст заключения. Текст заключения. Текст заключения. Текст заключения. Текст заключения. Текст заключения. Текст заключения. Текст заключения'
+         runs=Times New Roman 12.0pt -×467
+  #0097 [Структурный элемент (содержание)] '<<rendered page break>>Список использованных источников'
+         runs=majorHAnsi 12.0pt B×32
+  #0098 [Список нумерованный] 'Осин, А. В. Мультимедиа в образовании: контекст информатизации / А. В. Осин. — М. : Издательский сервис, 2004. — 320 с.'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×119
+  #0099 [Список нумерованный] 'Игнатьев, С. В. Принципы экономико-финансовой деятельности нефтегазовых компаний : учеб. пособие / С. В. Игнатьев, И. А. Мешков, — М. : МГИМО, 2017. — 114 с.'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×157
+  #0100 [Список нумерованный] 'Варламова, Л. Н. Управление документацией : англо-русский аннотированный словарь стандартизированной терминологии / Л. Н. Варламова, Л. С. Баюн, К.\xa0А.\xa0Бастри-ко'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×192
+  #0101 [Список нумерованный] 'Управленческий учет и контроль строительных материалов и конструкций : монография / В. В. Говдя, Ж. В. Дегальцева, С. В. Чужинов, С. А. Шулепина. — Краснодар\xa0: '
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt -×181
+  #0102 [Список нумерованный] ''
+         p-direct={'left_cm': 1.58, 'numId': '', 'ilvl': ''}
+  #0103 [Заголовок пункта] 'Примерные шаблоны оформления библиографического списка:'
+         runs=majorHAnsi 12.0pt -×55
+  #0104 [Список нумерованный] 'Книга 1–3 авторов:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×17
+  #0105 [Body Text] 'Осин, А. В. Мультимедиа в образовании: контекст информатизации / А. В. Осин. — М. : Издательский сервис, 2004. — 320 с.'
+         runs=Times New Roman 12.0pt -×119
+  #0106 [Body Text] 'Туманов, В. Е. Основы проектирования реляционных баз данных: учебное пособие / В. Е. Туманов; Интернет-Ун-т Информ. Технологий. — М., 2011. — 420 с.'
+         runs=Times New Roman 12.0pt -×148
+  #0107 [Body Text] 'Игнатьев, С. В. Принципы экономико-финансовой деятельности нефтегазовых компаний : учеб. пособие / С. В. Игнатьев, И. А. Мешков, — М. : МГИМО, 2017. — 114 с.'
+         runs=Times New Roman 12.0pt -×157
+  #0108 [Body Text] 'Варламова, Л. Н. Управление документацией : англо-русский аннотированный словарь стандартизированной терминологии / Л.\xa0Н.\xa0Варламова, Л.\xa0С.\xa0Баюн, К.\xa0А.\xa0Бастриков'
+         runs=Times New Roman 12.0pt -×187
+  #0109 [Список нумерованный] 'Книга 4 авторов:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×16
+  #0110 [Body Text] 'Управленческий учет и контроль строительных материалов и конструкций : монография / В. В. Говдя, Ж. В. Дегальцева, С. В. Чужинов, С. А. Шулепина. — Краснодар : '
+         runs=Times New Roman 12.0pt -×182
+  #0111 [Список нумерованный] 'Книга 5 и более авторов:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×24
+  #0112 [Body Text] 'Распределенные интеллектуальные информационные системы и среды : монография / А. Н. Швецов, А. А. Суконщиков, Д. В. Кочкин [и др.]. — Курск : Университетская кн'
+         runs=Times New Roman 12.0pt -×179
+  #0113 [Список нумерованный] 'Книга с указанием редактора и издающей организации:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×51
+  #0114 [Body Text] 'Управленческий учет и контроль строительных материалов и конструкций / под общей редакцией В. В. Говдя ; Министерство сельского хозяйства Российской Федерации, '
+         runs=Times New Roman 12.0pt -×242
+  #0115 [Список нумерованный] 'Книга, имевшая два места издания:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×33
+  #0116 [Body Text] 'Странные истории : перевод с английского И. Гуровой [и др.]. — М.; Тверь : Мартин, 2017. — 381 с.'
+         runs=Times New Roman 12.0pt -×97
+  #0117 [Список нумерованный] 'Том из собрания сочинений:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×26
+  #0118 [Body Text] 'Локк, Дж. Опыт о веротерпимости / Дж. Локк // Собр. соч. : в 3 т. — М., 2001. — T.\xa03. — С. 66–90.'
+         runs=Times New Roman 12.0pt -×96
+  #0119 [Список нумерованный] 'Статья из сборника, имеющего название:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×38
+  #0120 [Body Text] 'Двинянинова, Г. С. Комплимент: Коммуникативный статус или стратегия в дискурсе / Г. С. Двинянинова // Социальная власть языка: сб. ст. — Воронеж, 2001. — С. 101'
+         runs=Times New Roman 12.0pt -×165
+  #0121 [Body Text] 'Трофимова, Т. А. Оптимизация физических свойств черноземов в агроэкосистемах / Т. А. Трофимова // Агроэкологический вестник. — Воронеж, 2017. — Вып. 8, ч. 2. — '
+         runs=Times New Roman 12.0pt -×169
+  #0122 [Body Text] 'Расследование преступлений : проблемы и пути их решения : сборник научнопрактических трудов / Академия Следственного комитета Российской Федерации ; редколлегия'
+         runs=Times New Roman 12.0pt -×238
+  #0123 [Список нумерованный] 'Статья из сборника, не имеющего названия:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×41
+  #0124 [Body Text] 'Иванов, А. И. Название статьи / А. И. Иванов // Сб. тр. ЛМИ. Сер. 9. — 2005. — С.\xa0292–299.'
+         runs=Times New Roman 12.0pt -×89
+  #0125 [Body Text] 'Иванов, А. И. Название статьи / А. И. Иванов // Сб. науч. тр. / Моск. гос. пед. ин-т. — 2005. — Вып. 18. — С. 33–44.'
+         runs=Times New Roman 12.0pt -×116
+  #0126 [Body Text] 'Иванов, А. И. Название статьи / А. И. Иванов // Тр. / Рос. гос. б-ка (РГБ). — 2005. — Т. 8, вып. 4. — С. 283–312.'
+         runs=Times New Roman 12.0pt -×113
+  #0127 [Список нумерованный] 'Статья из журнала/газеты:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×25
+  #0128 [Body Text] 'Гусев, А. И. Синтез оптимального измерителя средней частоты протяженного сигнала / А. И. Гусев, С. И. Зиатдинов, Л. А. Осипов // Изв. вузов. Сер. Приборостроени'
+         runs=Times New Roman 12.0pt -×197
+  #0129 [Body Text] 'Плаксин, В. Н. Он «Быть по сему» воплотил в жизнь / В. Н. Плаксин, К.\xa0Е.\xa0Стекольников // Коммуна. — 2017. — 25 апреля.'
+         runs=Times New Roman 12.0pt -×116
+  #0130 [Список нумерованный] 'Патентный документ:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×19
+  #0131 [Body Text] 'А. с. 1007970 СССР, МКИ3В25 15/00. Устройство для захвата неориентированных деталей типа валов / В. С. Ваулин, В. Г. Кемайкин (СССР). № 3360585 // Открытия. Изо'
+         runs=Times New Roman 12.0pt -×192
+  #0132 [Body Text] '<<rendered page break>>Патент № 2638963 Российская Федерация, МПК C08L 95/00, C04B 26/26. Концентрированное полимербитумное вяжущее для «сухого» ввода и способ '
+         runs=Times New Roman 12.0pt -×196
+  #0133 [Список нумерованный] 'Автореферат диссертации, диссертация:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×37
+  #0134 [Body Text] 'Гусев, А. И. Повышение помехоустойчивости системы автоматического измерения дальности в условиях нестационарных помех : автореф. дис. … канд. хим. наук : 19.05.'
+         runs=Times New Roman 12.0pt -×214
+  #0135 [Body Text] 'Гусев, А. И. Повышение помехоустойчивости системы автоматического измерения дальности в условиях нестационарных помех : дис. … канд. хим. наук : защищена 20.06.'
+         runs=Times New Roman 12.0pt -×233
+  #0136 [Список нумерованный] 'ГОСТ:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×5
+  #0137 [Body Text] 'ГОСТ 8.457-2015. Государственная система обеспечения единства измерений Государственная поверочная схема для средств измерений удельной электрической проводимос'
+         runs=Times New Roman 12.0pt -×209
+  #0138 [Список нумерованный] 'Научная работа:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×15
+  #0139 [Body Text] 'Проведение испытания теплотехнических свойств камеры КХС-2 — 12-ВЗ: отчет о НИР (промежуточ.) / Всесоюз. заоч. ин-т пищ. пром. (ВЗИПП) ; рук. В. М. Шавра ; №\xa0ГР'
+         runs=Times New Roman 12.0pt -×206
+  #0140 [Body Text] 'Лабынцев, Н. Т. Профессионально-общественная аккредитация / Н. Т. Лабынцев, Е.\xa0А.\xa0Шароватова ; Ростовский государственный экономический университет (РИНХ). — Ро'
+         runs=Times New Roman 12.0pt -×228
+  #0141 [Список нумерованный] 'Материалы совещаний и конференций:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×34
+  #0142 [Body Text] 'Бочаров, А. А. Моделирование искусственных нейронных сетей в пакете Matlab / А.\xa0А.\xa0Бочаров // Сб. докл. Шестой научной сессии аспирантов и соискателей ГУАП, пос'
+         runs=Times New Roman 12.0pt -×217
+  #0143 [Список нумерованный] 'Электронный ресурс:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×19
+  #0144 [Body Text] 'Yandex: интерактив. учеб. Электрон. дан. и прогр. М. : МПром, 1999. 1 электрон. опт. диск (CD-ROM). Загл. с экрана.'
+         runs=Times New Roman 12.0pt -×115
+  #0145 [Body Text] 'Инглин, С.П. Обработка массива данных, URL: www.exponenta.ru/systemat/ inglin/1/index.asp (дата обращения 11.05.2020).'
+         runs=Times New Roman 12.0pt -×116
+  #0146 [Body Text] 'Битрикс: Управление сайтом, URL: http://www.bitrixsoft.ru (дата обращения 11.05.2020).'
+         runs=Times New Roman 12.0pt -×86
+  #0147 [Список нумерованный] 'Промышленный каталог:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×21
+  #0148 [Body Text] 'Подъемник электрический промышленный ПП 122 А: листок-каталог: разработчик <<rendered page break>>и изготовитель Моск. з-д электрич. изделий. — М., 2005. — 5 c.'
+         runs=Times New Roman 12.0pt -×136
+  #0149 [Список нумерованный] 'Правила и законодательные материалы:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×36
+  #0150 [Body Text] 'Правила безопасности при обслуживании гидротехнических сооружений и гидромеханического оборудования энергоснабжающих организаций: РД 153-34.0-03.205. — 2001. — '
+         runs=Times New Roman 12.0pt -×184
+  #0151 [Body Text] 'Российская Федерация. Законы. О воинской обязанности и военной службе: федер. закон. — 4-е изд. — М.: Ось-89, 2001. — 46 с.'
+         runs=Times New Roman 12.0pt -×123
+  #0152 [Body Text] 'Российская Федерация. Законы. Семейный кодекс Российской Федерации. — СПб.: Victory : Стаун-кантри, 2001. — 94 с.'
+         runs=Times New Roman 12.0pt -×113
+  #0153 [Список нумерованный] 'Иностранный источник:'
+         p-direct={'numId': '', 'ilvl': ''}
+         runs=minorHAnsi 12.0pt B×21
+  #0154 [Body Text] 'Flanaut, J. Les elements des terres rares / J. Flanaut. — P.: Masson, 2005. — 165 p.'
+         runs=Times New Roman 12.0pt -×84
+  #0155 [Body Text] 'Experiments in materials science / E. C. Subbarac et al. — N. Y.: Mc Graw-Hill, 2006. — 274 p.'
+         runs=Times New Roman 12.0pt -×94
+  #0156 [Список нумерованный] ''
+         p-direct={'firstLine_cm': 2.6, 'numId': '', 'ilvl': ''}
+  #0157 [Структурный элемент (содержание)] '<<rendered page break>>Приложение А'
+         runs=majorHAnsi 12.0pt B×11
+  #0158 [Заголовок приложения] 'Заголовок приложения'
+         runs=majorHAnsi 12.0pt B×20
+  #0159 [Body Text] 'Текст приложения.'
+         runs=Times New Roman 12.0pt -×16
+  #0160 [caption] 'Таблица А.1 — Название таблицы'
+         runs=minorHAnsi 12.0pt -×27
+  #0161 [TABLE 5x4 style=af4] first row: 'Заголовок графы 1 / Заголовок графы 2 / Заголовок графы 3 / Заголовок графы 4'
+  #0163 [Рисунок] '<<DRAWING>>'
+  #0164 [Рисунок] 'Рисунок А.1 — Название рисунка'
+         runs=minorHAnsi 12.0pt -×27
+  [FINAL SECTION] {'page_cm': (21.0, 29.7), 'orient': 'portrait', 'margins_cm': {'top': 2.0, 'right': 1.5, 'bottom': 2.0, 'left': 3.0}, 'header_footer_cm': (1.25, 1.25), 'titlePg': True, 'refs': [('footerReference', 'default', 'rId13')]}
+## headers/footers
+  word/footer1.xml: <<FLD PAGE   \* MERGEFORMAT>>2  fields=['PAGE   \\* MERGEFORMAT']
+  word/footer2.xml: <<FLD PAGE   \* MERGEFORMAT>>15  fields=['PAGE   \\* MERGEFORMAT']
+## comments: 43
+    'Стиль ТИТУЛ - НОМЕР КАФЕДРЫ'
+    'Стиль ТИТУЛ – ТЕКСТ (поля для должности, дат, номера группы и ФИО)В названии ученой степени и звания руководителя необходимо использовать оф'
+    'Стиль НАЗВАНИЕ РАБОТЫ'
+    'Стиль НАЗВАНИЕ ДИСЦИПЛИНЫ'
+    'Стиль ТИТУЛ - ДАТА'
+    'Стиль ТИТУЛ - НАЗВАНИЕ КАФЕДРЫ'
+    'Стиль ТИТУЛ – ТЕКСТ (поля для должности, дат, номера группы и ФИО)В названии ученой степени и звания руководителя необходимо использовать оф'
+    'Стиль НАЗВАНИЕ РАБОТЫ'
+    'Стиль НАЗВАНИЕ ДИСЦИПЛИНЫ'
+    'Стиль ТИТУЛ - ДАТА'
+    'Стиль СТРУКТУРНЫЙ ЭЛЕМЕНТ (без содержания) — применяется для структурных элементов работы, не включаемых в\xa0содержание.Стиль содержания СТУДЕ'
+    'Необязательный структурный элемент работы.Стиль СТРУКТУРНЫЙ ЭЛЕМЕНТ (без содержания) — не включается в содержание.'
+    'Стиль ТАБЛИЦА + выравнивание по левому полю'
+    'Стиль ТАБЛИЦА - СПИСОК МАРКИРОВАННЫЙ + выравнивание по ширинеБЕЗ ЗНАКОВ ПРЕПИНАНИЯ В КОНЦЕ!'
+    'Необязательный структурный элемент работы.Стиль СТРУКТУРНЫЙ ЭЛЕМЕНТ (без содержания) — не включается в содержание.ГОСТ!: 5.6.3 Если условных'
+    'Стиль ТАБЛИЦА + выравнивание по левому полю'
+    'Стиль ТАБЛИЦА - СПИСОК МАРКИРОВАННЫЙ + выравнивание по ширинеБЕЗ ЗНАКОВ ПРЕПИНАНИЯ В КОНЦЕ!'
+    'Обязательный структурный элемент работы.Стиль СТРУКТУРНЫЙ ЭЛЕМЕНТ (содержание) — применяется для структурных элементов работы, включаемых в '
+    'Стиль ОСНОВНОЙ ТЕКСТ'
+    'Стиль ЗАГОЛОВОК РАЗДЕЛАВНИМАНИЕ!1. В заголовках разделов, подразделов и пунктов точки после последней цифры нумерации и в конце названия НЕ '
+## footnotes: 0
+## element counts: {'bookmarkStart': 37, 'commentReference': 43, 'lastRenderedPageBreak': 14, 'hyperlink': 16, 'oMathPara': 1, 'oMath': 1, 'drawing': 2}
+

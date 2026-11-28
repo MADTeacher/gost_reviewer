@@ -1,0 +1,89 @@
+##### kurs.docx
+## meta: {'TotalTime': '7', 'Pages': '1', 'Words': '83', 'Application': 'Microsoft Office Word', 'AppVersion': '16.0000', 'core_title': 'МИНИСТЕРСТВО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ', 'core_creator': 'MARIA', 'core_lastModifiedBy': 'Пользователь Windows', 'core_revision': '17', 'core_created': '2016-04-25T11:30:00Z', 'core_modified': '2023-04-24T13:03:00Z', 'set_doNotHyphenateCaps': 'on'}
+## docDefaults: {'r': {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}, 'p': {'after_pt': 100.0, 'line': '1.15'}}
+## styles
+  [character] '10' name='Заголовок 1 Знак' based=a0 next=None
+      r: {'font': ('Cambria', 'Cambria', 'Times New Roman', None, None), 'size': 16.0, 'b': True}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] '20' name='Заголовок 2 Знак' based=a0 next=None
+      r: {'font': ('Cambria', 'Cambria', 'Times New Roman', None, None), 'size': 14.0, 'b': True, 'i': True}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] '30' name='Заголовок 3 Знак' based=a0 next=None
+      r: {'font': ('Cambria', 'Cambria', 'Times New Roman', None, None), 'size': 13.0, 'b': True}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] '40' name='Заголовок 4 Знак' based=a0 next=None
+      r: {'font': ('Calibri', 'Calibri', 'Times New Roman', None, None), 'size': 14.0, 'b': True}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] 'a0' name='Default Paragraph Font' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] 'a4' name='Заголовок Знак' based=a0 next=None
+      r: {'font': ('Cambria', 'Cambria', 'Times New Roman', None, None), 'size': 16.0, 'b': True}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [character] 'a6' name='Основной текст Знак' based=a0 next=None
+      r: {'font': (None, None, 'Times New Roman', None, None), 'size': 12.0}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [numbering] 'a2' name='No List' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+  [paragraph] '1' name='heading 1' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'outline': 0, 'keepNext': True, 'widowControl': False}
+  [paragraph] '2' name='heading 2' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 10.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'outline': 1, 'keepNext': True, 'widowControl': False}
+  [paragraph] '3' name='heading 3' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 16.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'before_pt': 180.0, 'outline': 2, 'keepNext': True, 'widowControl': False}
+  [paragraph] '4' name='heading 4' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 16.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'outline': 3, 'keepNext': True, 'widowControl': False}
+  [paragraph] 'a' name='Normal' DEFAULT quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'after_pt': 0.0, 'line': '1'}
+  [paragraph] 'a3' name='Title' quick based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 10.0, 'b': True}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'widowControl': False}
+  [paragraph] 'a5' name='Body Text' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0}
+      p: {'after_pt': 0.0, 'line': '1', 'align': 'center', 'before_pt': 600.0, 'widowControl': False}
+  [table] 'a1' name='Normal Table' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}
+      p: {'after_pt': 100.0, 'line': '1.15'}
+## numbering
+## body
+  #0000 [Normal] 'МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ'
+         p-direct={'align': 'center', 'widowControl': False}
+         runs=Times New Roman 12.0pt -×61
+  #0001 [Normal] 'федеральное государственное автономное образовательное учреждение высшего образования'
+         p-direct={'align': 'both', 'left_cm': -0.25, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×85
+  #0002 [Normal] '«САНКТ-ПЕТЕРБУРГСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ \\nАЭРОКОСМИЧЕСКОГО ПРИБОРОСТРОЕНИЯ»'
+         p-direct={'align': 'center', 'widowControl': False}
+         runs=Times New Roman 10.0pt -×80, Times New Roman 12.0pt -×1
+  #0003 [Normal] 'КАФЕДРА (НАЗВАНИЕ КАФЕДРЫ)'
+         p-direct={'align': 'center', 'before_pt': 240.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×26
+  #0004 [Normal] 'КУРСОВАЯ РАБОТА (ПРОЕКТ) \\nЗАЩИЩЕНА С ОЦЕНКОЙ'
+         p-direct={'before_pt': 600.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×42
+  #0005 [Normal] 'РУКОВОДИТЕЛЬ'
+         p-direct={'before_pt': 60.0, 'line': '1.5', 'widowControl': False}
+         runs=Times New Roman 12.0pt -×12
+  #0006 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+  #0007 [Body Text] ''
+         p-direct={'before_pt': 0.0}
+  #0008 [TABLE 5x1 style=None] first row: 'ПОЯСНИТЕЛЬНАЯ ЗАПИСКАК КУРСОВОЙ РАБОТЕ (ПРОЕКТУ)'
+  #0009 [Normal] 'РАБОТУ ВЫПОЛНИЛ'
+         p-direct={'before_pt': 660.0, 'line': '1.5', 'widowControl': False}
+         runs=Times New Roman 12.0pt -×15
+  #0010 [TABLE 2x6 style=None] first row: 'СТУДЕНТ  гр. № /  /  /  /  / '
+  #0011 [Normal] ''
+         p-direct={'widowControl': False}
+  #0012 [Normal] 'Санкт-Петербург 20__'
+         p-direct={'align': 'center', 'before_pt': 720.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×19
+  [FINAL SECTION] {'page_cm': (21.01, 29.69), 'orient': 'portrait', 'margins_cm': {'top': 2.0, 'right': 1.0, 'bottom': 2.0, 'left': 3.0}, 'header_footer_cm': (1.27, 1.27), 'titlePg': False, 'refs': []}
+## headers/footers
+## element counts: {'bookmarkStart': 2}
+

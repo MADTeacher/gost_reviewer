@@ -1,0 +1,328 @@
+##### spec_dp.docx
+## meta: {'TotalTime': '3', 'Pages': '4', 'Words': '375', 'Application': 'Microsoft Office Word', 'AppVersion': '16.0000', 'core_title': 'Государственное образовательное учреждение высшего профессионального образования', 'core_creator': 'Отдел УКО', 'core_lastModifiedBy': 'Пользователь Windows', 'core_revision': '7', 'core_created': '2021-04-20T13:11:00Z', 'core_modified': '2023-04-13T12:05:00Z'}
+## docDefaults: {'r': {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None)}, 'p': {}}
+## styles
+(skipped)
+  [character] 'a0' name='Default Paragraph Font' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None)}
+  [numbering] 'a2' name='No List' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None)}
+  [paragraph] '1' name='heading 1' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'b': True}
+      p: {'align': 'center', 'outline': 0, 'keepNext': True}
+  [paragraph] '2' name='heading 2' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'b': True}
+      p: {'align': 'center', 'left_cm': 1.88, 'firstLine_cm': 0.61, 'outline': 1, 'keepNext': True}
+  [paragraph] '21' name='Body Text Indent 2' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}
+      p: {'after_pt': 60.0, 'line': '2', 'left_cm': 0.5}
+  [paragraph] '22' name='Body Text 2' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'b': True}
+      p: {'align': 'both'}
+  [paragraph] '3' name='heading 3' quick based=a next=a
+      r: {'font': ('Arial', 'Arial', 'Arial', None, None), 'size': 13.0, 'b': True}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'line': '1.25', 'firstLine_cm': 0.99, 'outline': 2, 'keepNext': True, 'widowControl': False}
+  [paragraph] '4' name='heading 4' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0, 'b': True}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'outline': 3, 'keepNext': True}
+  [paragraph] '41' name='заголовок 4' based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0, 'b': True, 'i': True}
+      p: {'align': 'both', 'line': '1.5', 'firstLine_cm': 1.0, 'keepNext': True}
+  [paragraph] '5' name='heading 5' quick based=a next=a
+      r: {'font': ('Calibri', 'Calibri', None, None, None), 'size': 13.0, 'b': True, 'i': True}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'left_cm': 6.35, 'hanging_cm': 1.27, 'outline': 4, 'tabs': [('num', '3600')]}
+  [paragraph] '6' name='heading 6' quick based=a next=a
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0, 'b': True}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'left_cm': 7.62, 'hanging_cm': 1.27, 'outline': 5, 'tabs': [('num', '4320')]}
+  [paragraph] '7' name='heading 7' quick based=a next=a
+      r: {'font': ('Calibri', 'Calibri', None, None, None), 'size': 12.0}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'left_cm': 8.89, 'hanging_cm': 1.27, 'outline': 6, 'tabs': [('num', '5040')]}
+  [paragraph] '8' name='heading 8' quick based=a next=a
+      r: {'font': ('Calibri', 'Calibri', None, None, None), 'size': 12.0, 'i': True}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'left_cm': 10.16, 'hanging_cm': 1.27, 'outline': 7, 'tabs': [('num', '5760')]}
+  [paragraph] '9' name='heading 9' quick based=a next=a
+      r: {'font': ('Cambria', 'Cambria', None, None, None), 'size': 11.0}
+      p: {'before_pt': 120.0, 'after_pt': 30.0, 'left_cm': 11.43, 'hanging_cm': 1.27, 'outline': 8, 'tabs': [('num', '6480')]}
+  [paragraph] 'ConsPlusNormal' name='ConsPlusNormal' based=None next=None
+      r: {'font': ('Arial', 'Arial', 'Arial', None, None)}
+      p: {'widowControl': False}
+  [paragraph] 'HTML' name='HTML Preformatted' based=a next=None
+      r: {'font': ('Arial Unicode MS', 'Arial Unicode MS', 'Arial Unicode MS', 'Arial Unicode MS', None), 'size': 10.0}
+      p: {'tabs': [('left', '916'), ('left', '1832'), ('left', '2748'), ('left', '3664'), ('left', '4580'), ('left', '5496'), ('left', '6412'), ('left', '7328'), ('left', '8244'), ('left', '9160'), ('left', '10076'), ('left', '10992'), ('left', '11908'), ('left', '12824'), ('left', '13740'), ('left', '14656')]}
+  [paragraph] 'Heading' name='Heading' based=None next=None
+      r: {'font': ('Arial', 'Arial', 'Arial', None, None), 'b': True, 'size': 11.0}
+      p: {'widowControl': False}
+  [paragraph] 'Style5' name='Style5' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'widowControl': False}
+  [paragraph] 'a' name='Normal' DEFAULT quick based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+  [paragraph] 'a3' name='header' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 11.0}
+      p: {'tabs': [('center', '4677'), ('right', '9355')]}
+  [paragraph] 'a6' name='Title' quick based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0, 'b': True}
+      p: {'align': 'center'}
+  [paragraph] 'a8' name='Body Text' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'align': 'both'}
+  [paragraph] 'a9' name='Normal (Web)' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'before_pt': 50.0, 'after_pt': 50.0}
+  [paragraph] 'aa' name='Body Text Indent' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'firstLine_cm': 1.25}
+  [paragraph] 'ac' name='footer' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 12.0}
+      p: {'tabs': [('center', '4677'), ('right', '9355')]}
+  [paragraph] 'af0' name='annotation text' based=a next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 10.0}
+  [paragraph] 'af2' name='annotation subject' based=af0 next=af0
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 10.0, 'b': True}
+  [paragraph] 'af4' name='Balloon Text' based=a next=None
+      r: {'font': ('Tahoma', 'Tahoma', 'Tahoma', None, None), 'size': 8.0}
+  [paragraph] 'e9' name='ОбычныЇe9' based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None), 'size': 14.0}
+      p: {'widowControl': False}
+  [table] 'a1' name='Normal Table' DEFAULT based=None next=None
+      r: {'font': ('Times New Roman', 'Times New Roman', 'Times New Roman', 'Times New Roman', None)}
+## numbering
+  numId=1 -> abstract=1: lvl0: decimal '%1'; lvl1: decimal '%1.%2.'; lvl2: decimal '%1.%2.%3.'; lvl3: decimal '%1.%2.%3.%4.'; lvl4: decimal '%1.%2.%3.%4.%5.'; lvl5: decimal '%1.%2.%3.%4.%5.%6.'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7.'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8.'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9.'
+  numId=2 -> abstract=4: lvl0: bullet ''; lvl1: bullet 'o'; lvl2: bullet ''; lvl3: bullet ''; lvl4: bullet 'o'; lvl5: bullet ''; lvl6: bullet ''; lvl7: bullet 'o'; lvl8: bullet ''
+  numId=3 -> abstract=7: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=4 -> abstract=2: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=5 -> abstract=6: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=6 -> abstract=5: lvl0: decimal '%1)'; lvl1: lowerLetter '%2.'; lvl2: lowerRoman '%3.'; lvl3: decimal '%4.'; lvl4: lowerLetter '%5.'; lvl5: lowerRoman '%6.'; lvl6: decimal '%7.'; lvl7: lowerLetter '%8.'; lvl8: lowerRoman '%9.'
+  numId=7 -> abstract=3: lvl0: bullet ''; lvl1: bullet 'o'; lvl2: bullet ''; lvl3: bullet ''; lvl4: bullet 'o'; lvl5: bullet ''; lvl6: bullet ''; lvl7: bullet 'o'; lvl8: bullet ''
+  numId=8 -> abstract=0: lvl0: decimal '%1'; lvl1: decimal '%1.%2.'; lvl2: decimal '%1.%2.%3.'; lvl3: decimal '%1.%2.%3.%4.'; lvl4: decimal '%1.%2.%3.%4.%5.'; lvl5: decimal '%1.%2.%3.%4.%5.%6.'; lvl6: decimal '%1.%2.%3.%4.%5.%6.%7.'; lvl7: decimal '%1.%2.%3.%4.%5.%6.%7.%8.'; lvl8: decimal '%1.%2.%3.%4.%5.%6.%7.%8.%9.'
+## body
+  #0000 [Title] 'МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ'
+         p-direct={'left_cm': -0.25}
+         runs=Times New Roman 12.0pt -×59
+  #0001 [Normal] 'федеральное государственное автономное образовательное учреждение высшего образования \\n«САНКТ–ПЕТЕРБУРГСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ \\nАЭРОКОСМИЧЕСКОГО ПРИБ'
+         p-direct={'align': 'center', 'after_pt': 120.0, 'hanging_cm': 0.63, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×166
+  #0002 [Normal] 'ДОПУСТИТЬ К ЗАЩИТЕ'
+         p-direct={'line': '1.15', 'right_cm': -0.01, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×18
+  #0003 [Normal] '\\t\\tЗаведующий кафедрой №  ___'
+         p-direct={'line': '1.15', 'right_cm': -0.01, 'widowControl': False, 'tabs': [('left', '3360'), ('left', '3480')]}
+         runs=Times New Roman 12.0pt -×23
+  #0004 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0005 [Normal] 'ДИПЛОМНЫЙ ПРОЕКТ'
+         p-direct={'align': 'center', 'before_pt': 180.0, 'after_pt': 180.0, 'widowControl': False}
+         runs=Times New Roman 14.0pt -×16
+  #0006 [TABLE 3x2 style=None] first row: 'на тему / '
+         r1: на тему | 
+         r2: 
+         r3: 
+  #0007 [Normal] ''
+         p-direct={'widowControl': False}
+  #0008 [TABLE 2x2 style=None] first row: 'выполнен / '
+         r1: выполнен | 
+         r2: фамилия, имя, отчество студента в творительном падеже
+  #0009 [TABLE 8x4 style=None] first row: 'по специальности /  /  / '
+         r1: по специальности |  |  | 
+         r2:  | код |  | наименование специальности
+         r3: 
+         r4: наименование специальности
+         r5: направленности |  |  | 
+         r6:  | код |  | наименование направленности
+         r7: 
+         r8: наименование направленности
+  #0010 [Normal] ''
+         p-direct={'widowControl': False}
+  #0011 [TABLE 2x6 style=None] first row: 'Студент группы № /  /  /  /  / '
+         r1: Студент группы № |  |  |  |  | 
+         r2:  |  |  | подпись, дата |  | инициалы, фамилия
+  #0012 [header] '\\t\\tРуководитель'
+         p-direct={'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+         runs=Times New Roman 12.0pt -×12
+  #0013 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0014 [header] '\\t\\tКонсультанты'
+         p-direct={'before_pt': 50.0, 'line': '1.5', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+         runs=Times New Roman 12.0pt -×12
+  #0015 [header] '\\t\\t'
+         p-direct={'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0016 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0017 [header] '\\t\\t'
+         p-direct={'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0018 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0019 [header] '\\t\\t'
+         p-direct={'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0020 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0021 [Normal] ''
+         p-direct={'align': 'center', 'before_pt': 120.0, 'widowControl': False}
+  #0022 [Normal] 'Санкт-Петербург 20__'
+         p-direct={'align': 'center', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×19
+  #0023 [Normal] '<<PAGE-BREAK>>'
+  #0024 [Title] '<<rendered page break>>МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ'
+         p-direct={'left_cm': -0.25}
+         runs=Times New Roman 12.0pt -×59
+  #0025 [Normal] 'федеральное государственное автономное образовательное учреждение высшего образования \\n«САНКТ–ПЕТЕРБУРГСКИЙ ГОСУДАРСТВЕННЫЙ УНИВЕРСИТЕТ \\nАЭРОКОСМИЧЕСКОГО ПРИБ'
+         p-direct={'align': 'center', 'after_pt': 120.0, 'hanging_cm': 0.63, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×166
+  #0026 [Normal] 'УТВЕРЖДАЮ'
+         p-direct={'right_cm': -0.01, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×9
+  #0027 [Normal] 'Заведующий кафедрой №___'
+         p-direct={'right_cm': -0.01, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×23
+  #0028 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0029 [Normal] 'ЗАДАНИЕ НА ДИПЛОМНЫЙ ПРОЕКТ'
+         p-direct={'align': 'center', 'before_pt': 180.0, 'after_pt': 180.0, 'widowControl': False}
+         runs=Times New Roman 14.0pt -×27
+  #0030 [TABLE 2x4 style=None] first row: 'студенту группы № /  /  / '
+         r1: студенту группы № |  |  | 
+         r2:  |  |  | (фамилия, имя, отчество)
+  #0031 [Normal] ''
+         p-direct={'widowControl': False}
+  #0032 [TABLE 3x2 style=None] first row: 'на тему / '
+         r1: на тему | 
+         r2: 
+         r3: 
+  #0033 [Normal] ''
+         p-direct={'widowControl': False}
+  #0034 [TABLE 1x4 style=None] first row: 'утвержденную приказом ГУАП от /  / № / '
+         r1: утвержденную приказом ГУАП от |  | № | 
+  #0035 [Normal] '1\xa0Основные исходные данные (назначение, режим работы, нормируемые технические параметры, схемно–конструкторские ограничения, условия эксплуатации)'
+         p-direct={'align': 'both', 'before_pt': 240.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×146
+  #0036 [TABLE 7x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+  #0037 [Normal] '2\xa0Перечень и примерное содержание обязательных разделов дипломного проекта'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×74
+  #0038 [TABLE 7x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+  #0039 [Normal] ''
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+  #0040 [Normal] ''
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+  #0041 [Normal] '<<rendered page break>>3\xa0Задание на научно–библиографический поиск'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×43
+  #0042 [TABLE 7x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+  #0043 [Normal] '4\xa0Задачи конструирования и технологии'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×37
+  #0044 [TABLE 8x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+         r8: 
+  #0045 [Normal] '5\xa0Задачи по разделу экономики и организации производства'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×56
+  #0046 [TABLE 8x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+         r8: 
+  #0047 [Normal] '6\xa0Задачи по разделу охраны труда и окружающей среды'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×51
+  #0048 [TABLE 8x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+         r8: 
+  #0049 [Normal] '<<rendered page break>>7\xa0Перечень обязательных чертежей и плакатов'
+         p-direct={'align': 'both', 'before_pt': 120.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×43
+  #0050 [TABLE 7x1 style=None] first row: ''
+         r1: 
+         r2: 
+         r3: 
+         r4: 
+         r5: 
+         r6: 
+         r7: 
+  #0051 [Normal] ''
+         p-direct={'widowControl': False}
+  #0052 [TABLE 1x6 style=None] first row: 'Срок сдачи проекта « /  / » /  / 20 / '
+         r1: Срок сдачи проекта « |  | » |  | 20 | 
+  #0053 [header] '\\t\\tРуководитель'
+         p-direct={'line': '1.5', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+         runs=Times New Roman 12.0pt -×12
+  #0054 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0055 [header] '\\t\\tКонсультанты'
+         p-direct={'before_pt': 50.0, 'line': '1.5', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+         runs=Times New Roman 12.0pt -×12
+  #0056 [header] '\\t\\t'
+         p-direct={'line': '1.5', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0057 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0058 [header] '\\t\\t'
+         p-direct={'line': '1.25', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0059 [TABLE 3x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+         r3:  |  |  |  | 
+  #0060 [header] '\\t\\t'
+         p-direct={'line': '0.7', 'widowControl': False, 'tabs': [('clear', '4677'), ('clear', '9355')]}
+  #0061 [TABLE 2x5 style=None] first row: ' /  /  /  / '
+         r1:  |  |  |  | 
+         r2: должность, уч. степень, звание |  | подпись, дата |  | инициалы, фамилия
+  #0062 [Normal] 'Задание принял к исполнению'
+         p-direct={'before_pt': 360.0, 'widowControl': False}
+         runs=Times New Roman 12.0pt -×27
+  #0063 [TABLE 2x6 style=None] first row: 'студент группы № /  /  /  /  / '
+         r1: студент группы № |  |  |  |  | 
+         r2:  |  |  | подпись, дата |  | инициалы, фамилия
+  #0064 [TABLE 1x1 style=None] first row: ''
+         r1: 
+  [FINAL SECTION] {'page_cm': (21.0, 29.7), 'orient': 'portrait', 'margins_cm': {'top': 2.0, 'right': 1.5, 'bottom': 2.0, 'left': 3.0}, 'header_footer_cm': (1.25, 1.25), 'titlePg': True, 'refs': [('headerReference', 'even', 'rId7'), ('footerReference', 'even', 'rId8')]}
+## headers/footers
+  word/footer1.xml: <<FLD PAGE>>12  fields=['PAGE']
+  word/header1.xml: РДО ГУАП. СМК 3.
+## footnotes: 0
+## element counts: {'bookmarkStart': 1, 'lastRenderedPageBreak': 3}
+

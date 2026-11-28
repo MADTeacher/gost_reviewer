@@ -1,0 +1,11 @@
+{
+  "plugins": {
+    "enabledPlugins": {
+      "superpowers@superpowers-dev": false,
+      "dart-flutter@dart-flutter": false,
+      "egm@egm": false,
+      "android-emulator@zcode-plugins-official": false,
+      "browser-use@zcode-plugins-official": false
+    }
+  }
+}
