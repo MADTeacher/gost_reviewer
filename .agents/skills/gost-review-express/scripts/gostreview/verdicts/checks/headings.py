@@ -221,7 +221,7 @@ def check_toc(ctx: Context) -> list[Line]:
                             "в содержании нет " + ", ".join(f"«{name}»" for name in gone)))
         else:
             out.append(Line(None, "TOC-02", OK, "обязательные части в содержании есть"))
-    wrong = [(t["text"], t["page"], min(w)) for u, t in entries
+    wrong = [(t["text"], t["page"], min(t["where"])) for u, t in entries
              if t.get("where") and t["page"] is not None and min(t["where"]) != t["page"]]
     if wrong:
         out.append(Line(None, "TOC-03", FINDING,
