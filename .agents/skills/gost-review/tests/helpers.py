@@ -218,13 +218,17 @@ def png(width: int = 1200, height: int = 720) -> bytes:
 
 def package(parts: list[str], page_numbers: bool = True, footer_xml: str | None = None,
             number_on_title: bool = False, image: bytes | None = None, picture_rel: bool = True,
-            styles_xml: str | None = None, extra: dict | None = None) -> bytes:
+            styles_xml: str | None = None, extra: dict | None = None,
+            links_extra: tuple = ()) -> bytes:
     """A .docx with the given body paragraphs, the styles and — by default — the page number in
-    the centred footer of every page but the title sheet. ``image`` replaces the picture."""
+    the centred footer of every page but the title sheet. ``image`` replaces the picture;
+    ``extra`` adds members to the package; ``links_extra`` — (id, kind, target) relationships of
+    the document part, for the headers and footers of the added members."""
     refs = tail = ""
     # the styles reach Word only through their relationship: without it the part is ignored
     links = [("rId1", "styles", "styles.xml")]
     links += [("rId9", "image", "media/image1.png")] if picture_rel else []
+    links += list(links_extra)
     members: dict = {}
     if page_numbers:
         refs = '<w:footerReference w:type="default" r:id="rId2"/>'
@@ -461,58 +465,6 @@ def with_contents(parts: list[str], entries=TOC_ENTRIES, field: bool = True) -> 
     rest = without(parts, 'w:leader="dot"')
     n = at(rest, ends("СОДЕРЖАНИЕ")) + 1
     return rest[:n] + toc(entries, field=field) + rest[n:]
-
-
-# ---- running the checks on a synthetic document ------------------------------------------------
-def read_docx(data: bytes, name: str = "work.docx"):
-    """The classified model of an in-memory .docx."""
-    import tempfile
-    from pathlib import Path
-
-    from gostreview.classify import classify
-    from gostreview.docx_model import DocxReader
-
-    with tempfile.TemporaryDirectory() as folder:
-        path = Path(folder) / name
-        path.write_bytes(data)
-        return classify(DocxReader(str(path)).read())
-
-
-def reviewed(data: bytes, kind: str | None = None, **options):
-    """(document, context of the checks) for a synthetic .docx; ``kind`` is what --kind would say."""
-    from gostreview import checks
-    from gostreview.spec import load
-
-    doc = read_docx(data)
-    if kind is not None:
-        doc.kind, doc.kind_source = kind, "argument"
-    return doc, checks.run_all(doc, load(), **options)
-
-
-def reviewed_file(path, kind: str | None = None, **options):
-    """(document, context of the checks) for a file on the disk, read as the command reads it."""
-    from gostreview import checks
-    from gostreview.classify import classify
-    from gostreview.pdf_model import PdfReader
-    from gostreview.spec import load
-
-    doc = classify(PdfReader(str(path)).read())
-    if kind is not None:
-        doc.kind, doc.kind_source = kind, "argument"
-    return doc, checks.run_all(doc, load(), **options)
-
-
-def found(ctx) -> set[str]:
-    """Rules that fired, with their weight: «M FT-01» for a breach, «m TYP-01» for a remark."""
-    return {("M " if item.severity == "major" else "m ") + item.rule for item in ctx.find.unique()}
-
-
-def majors(ctx) -> set[str]:
-    return {rule[2:] for rule in found(ctx) if rule.startswith("M")}
-
-
-def minors(ctx) -> set[str]:
-    return {rule[2:] for rule in found(ctx) if rule.startswith("m")}
 
 
 def text_of(part: str) -> str:

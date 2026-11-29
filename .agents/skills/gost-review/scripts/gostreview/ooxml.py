@@ -43,6 +43,11 @@ RUSSIAN_LOWER = "абвгдежзиклмнпрстуфхцчшщэюя"       #
 BULLET_GLYPHS = {"\uf0b7": "•", "\uf0a7": "▪", "\uf06c": "❑", "\uf0d8": "➢", "\uf0fc": "✓",
                  "\uf076": "➢", "\uf0b2": "➢", "\uf0a8": "■", "\uf02d": "➢", "\uf0e0": "➢",
                  "\uf0d9": "◦", "\uf0a1": "■", "\uf06e": "■", "\uf0b3": "▶"}
+# What Word prints for the character of a bullet depends on the font of the level: the same code
+# is a dash in Symbol and an arrow in Wingdings; «o» in Courier New is a dot. The font named in
+# the level decides; the table above is for when it is not named.
+FONT_GLYPHS = {"Symbol": {"\uf0b7": "•", "\uf02d": "−"}, "Wingdings": {"\uf0a7": "▪"},
+               "Courier New": {"o": "●"}}
 
 
 class PackageError(Exception):
@@ -127,6 +132,7 @@ class Package:
         except (zipfile.BadZipFile, OSError) as exc:
             raise PackageError(f"архив повреждён: {exc}") from exc
         if sum(i.file_size for i in infos) > MAX_PACKAGE:
+            self.zip.close()
             raise PackageError("пакет слишком велик")
         self.names = {i.filename for i in infos}
         self._xml: dict[str, ET.Element | None] = {}
@@ -134,6 +140,10 @@ class Package:
 
     def has(self, part: str) -> bool:
         return part in self.names
+
+    def close(self) -> None:
+        """Lets the file go: what was read stays (the XML parts are kept in memory)."""
+        self.zip.close()
 
     def raw(self, part: str) -> bytes | None:
         if part not in self.names:
@@ -449,6 +459,7 @@ class Numbering:
                 levels[ilvl] = {
                     "fmt": cval(lvl, "numFmt"), "text": cval(lvl, "lvlText") or "",
                     "start": int(cval(lvl, "start") or 1), "pstyle": cval(lvl, "pStyle"),
+                    "suff": cval(lvl, "suff") or "tab",     # what stands after the number
                     "ppr": parse_ppr(kid(lvl, "pPr")), "rpr": parse_rpr(kid(lvl, "rPr"), fonts),
                 }
             self.abstract[attr(an, "abstractNumId")] = levels
@@ -488,7 +499,9 @@ class Numbering:
         self.counters[(base, ilvl)] = value
         if lvl["fmt"] == "bullet":
             text = lvl["text"]
-            glyph = BULLET_GLYPHS.get(text, text)
+            rpr = lvl.get("rpr") or {}
+            glyph = FONT_GLYPHS.get(rpr.get("font_ascii") or rpr.get("font") or "", {}).get(text) \
+                or BULLET_GLYPHS.get(text, text)
             return (glyph if glyph.isprintable() else f"?{ord(glyph):04x}"), "bullet"
         # «%1» in the text of a level is the counter of the first level, «%2» of the second one, and
         # so on; each is written in the format of its own level. A higher level that has not been

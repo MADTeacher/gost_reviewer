@@ -74,10 +74,11 @@ class Writer:
             self.text.write_text(self.page, color=(0, 0, 0))
         self.text = None
 
-    def new_page(self, number: bool = True) -> None:
+    def new_page(self, number: bool = True, wide: bool = False) -> None:
+        """The next page: portrait, or (``wide``) landscape, with its sides swapped."""
         self.flush()
         self.count += 1
-        self.page = self.doc.new_page(width=WIDTH, height=HEIGHT)
+        self.page = self.doc.new_page(width=HEIGHT if wide else WIDTH, height=WIDTH if wide else HEIGHT)
         self.text = self.pymupdf.TextWriter(self.page.rect)
         self.y = TOP + SIZE * self.regular.ascender
         if number:
@@ -86,8 +87,10 @@ class Writer:
     def page_number(self, value: int, centre: bool = True) -> None:
         """The number in the footer: in the middle of the text area, or at its left edge."""
         text = str(value)
-        at = (LEFT + WIDTH - RIGHT - self.regular.text_length(text, fontsize=SIZE)) / 2 if centre else LEFT
-        self.text.append((at, HEIGHT - 1.25 * CM), text, font=self.regular, fontsize=SIZE)
+        side = self.page.rect.width - WIDTH
+        at = (LEFT + side + WIDTH - RIGHT - self.regular.text_length(text, fontsize=SIZE)) / 2 \
+            if centre else LEFT
+        self.text.append((at, self.page.rect.height - 1.25 * CM), text, font=self.regular, fontsize=SIZE)
 
     def fits(self, count: int = 1) -> bool:
         """Whether ``count`` more lines still fit above the bottom margin."""

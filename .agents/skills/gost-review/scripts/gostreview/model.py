@@ -1,10 +1,10 @@
-"""Document model shared by the DOCX and PDF readers and by all checks.
+"""Document model shared by the DOCX and PDF readers and by everything built on them.
 
-Both readers produce the same list of :class:`Block` objects, so a text-level
-check (captions, sources, structure…) is written once. Checks that need the
-document internals (styles, fields) look at ``doc.docx``; checks that need real
-layout (margins, where a heading lands on the page) look at ``doc.pdf`` and are
-skipped when that layer is missing.
+Both readers produce the same list of :class:`Block` objects, so what is read
+from the text (captions, sources, structure…) is written once. What needs the
+document internals (styles, fields) looks at ``doc.docx``; what needs real
+layout (margins, where a heading lands on the page) looks at ``doc.pdf`` and
+sees nothing when that layer is missing.
 """
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ class Block:
     x1: float | None = None
     y0: float | None = None
     y1: float | None = None
-    # filled by classify()
+    # set by the readers and by indexes
     kind: str = "body"        # title, struct, heading, toc, appendix, app_title, caption,
                               # cont, source, sample, list, note, code, formula, empty, cell, body
     level: int | None = None  # heading level 1..; 0 for structural elements and appendices
@@ -108,6 +108,14 @@ class Block:
     no_hyphenation: bool = False  # automatic hyphenation switched off for the paragraph
     lines: int = 1                # number of text lines (PDF)
     measured: bool = False        # the block comes from a PDF: every value is measured, not declared
+    # what else the DOCX says about the paragraph (facts for the agent, filled by the DOCX reader)
+    before_pt: float | None = None             # spacing before the paragraph, pt
+    after_pt: float | None = None              # spacing after it, pt
+    keep_next: bool = False                    # «keep with next»
+    marker_suff: str | None = None             # what follows an automatic number: tab | space | nothing
+    revisions: dict = field(default_factory=dict)    # tracked changes inside the paragraph, kind -> count
+    fills: dict = field(default_factory=dict)        # highlight or shading of its text, colour -> characters
+    layout_idx: int | None = None              # the block of the page layer its text was found in (stitch)
 
     @property
     def visible(self) -> str:
@@ -180,6 +188,9 @@ class DocxInfo:
     comments: list = field(default_factory=list)          # (block idx, author, text)
     revisions: dict = field(default_factory=dict)         # kind -> count
     fields: list = field(default_factory=list)            # (keyword, instruction)
+    field_sites: list = field(default_factory=list)       # (keyword, instruction, block idx) of every field
+    parts: list = field(default_factory=list)             # headers and footers, see docx_model.add_section
+    even_odd_headers: bool = False                        # different headers on even and odd pages
     sections: list = field(default_factory=list)          # [Section]
     tables: list = field(default_factory=list)            # dicts
     styles_used: dict = field(default_factory=dict)       # style name -> paragraphs
@@ -190,26 +201,9 @@ class DocxInfo:
     manual_breaks: int = 0
     textboxes: int = 0
     alt_chunks: int = 0
-    headings_styled: int = 0
-    headings_total: int = 0
-    body_direct: int = 0
-    body_total: int = 0
-    direct_kinds: dict = field(default_factory=dict)      # what was overridden directly
-    body_style: str | None = None
     toc_field: bool = False
     toc_sdt: bool = False
-    ref_fields: int = 0
-    seq_fields: int = 0
-    page_fields: int = 0
-    manual_page_numbers: int = 0
-    list_items: int = 0
-    typed_list_items: int = 0
     math_objects: int = 0
-    formula_pictures: int = 0
-    nonbreaking_heading_numbers: int = 0
-    heading_numbers: int = 0
-    tables_long: int = 0
-    tables_header_repeat: int = 0
 
 
 @dataclass
@@ -253,7 +247,7 @@ class Document:
     pages_exact: bool = False
     notes: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
-    facts: dict = field(default_factory=dict)   # derived data shared by the checks
+    facts: dict = field(default_factory=dict)   # derived data shared by everything built on the document
 
     @property
     def has_docx(self) -> bool:

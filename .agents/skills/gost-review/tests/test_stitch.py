@@ -1,19 +1,27 @@
-"""Joining a DOCX to the pages of its rendering, and the rules that need real pages."""
+"""Joining a DOCX to the pages of its rendering."""
+import tempfile
 import unittest
+from pathlib import Path
 
 import tests  # noqa: F401  (puts scripts/ on sys.path)
+from tests import helpers as h
+from tests import pdfmk as mk
 from gostreview import stitch
-from gostreview.checks_pdf import check_empty_pages, check_orphans
-from gostreview.findings import Ctx
+from gostreview.docx_model import DocxReader
 from gostreview.model import IMG, Block, DocxInfo, Document, Image, PdfInfo, Section, Seg
-from gostreview.spec import load
+from gostreview.pdf_model import PdfReader
 
-SPEC = load()
+try:
+    import pymupdf
+    HAVE_PDF = mk.available()
+except ImportError:
+    HAVE_PDF = False
+
+NEED = "нужны PyMuPDF и шрифт с кириллицей"
 TITLE = "Пояснительная записка к курсовой работе"
 AIM = "Цель работы состоит в построении модели состояния объекта"
 TEXT = "Рассматриваемая модель опирается на понятие состояния объекта"
 SECTION = "1 Название раздела"
-CAPTION = "Рисунок 1 — Схема объекта"
 
 
 def made(idx, text, page=None, kind="body", **extra) -> Block:
@@ -32,17 +40,13 @@ def pages_of(count: int, *blocks) -> Document:
     return doc
 
 
-def context(doc: Document) -> Ctx:
-    return Ctx(doc, SPEC)
-
-
 class Attach(unittest.TestCase):
     def setUp(self):
         self.doc = source(
             made(0, TITLE, kind="title"),
-            made(1, "СОДЕРЖАНИЕ", kind="struct", struct="СОДЕРЖАНИЕ"),
+            made(1, "СОДЕРЖАНИЕ", kind="struct"),
             made(2, "ВВЕДЕНИЕ\t3", kind="toc"),
-            made(3, "ВВЕДЕНИЕ", kind="struct", struct="ВВЕДЕНИЕ"),
+            made(3, "ВВЕДЕНИЕ", kind="struct"),
             made(4, AIM),
             made(5, SECTION, kind="heading", level=1),
             made(6, TEXT))
@@ -59,8 +63,8 @@ class Attach(unittest.TestCase):
     def test_every_block_gets_the_page_it_stands_on(self):
         found = stitch.attach(self.doc, self.layout)
         self.assertEqual([b.page for b in self.doc.blocks], [1, 2, 2, 3, 3, 4, 4])
-        self.assertEqual([b.found for b in self.doc.blocks], [True, True, False, True, True, True, True])
-        self.assertEqual(found, 6)
+        self.assertTrue(all(b.found for b in self.doc.blocks))
+        self.assertEqual(found, 7)
         self.assertTrue(all(b.page_exact for b in self.doc.blocks))
 
     def test_what_opens_a_page(self):
@@ -73,6 +77,51 @@ class Attach(unittest.TestCase):
         self.assertEqual((self.doc.pages, self.doc.pages_exact), (4, True))
         self.assertIs(self.doc.facts["layout"], self.layout)
         self.assertIs(self.doc.pdf, self.layout.pdf)
+
+    def test_the_heading_is_not_its_line_of_the_contents(self):
+        """The contents repeats every heading: the heading is looked for where its text stands alone."""
+        doc = source(made(0, TITLE, kind="title"), made(1, "СОДЕРЖАНИЕ", kind="struct"),
+                     made(2, "ВВЕДЕНИЕ\t3", kind="toc"), made(3, SECTION + "\t4", kind="toc"),
+                     made(4, "ВВЕДЕНИЕ", kind="struct"), made(5, AIM),
+                     made(6, SECTION, kind="heading", level=1), made(7, TEXT))
+        layout = pages_of(4, made(0, TITLE, page=1), made(1, "СОДЕРЖАНИЕ", page=2),
+                          made(2, "ВВЕДЕНИЕ……3", page=2), made(3, SECTION + "……4", page=2),
+                          made(4, "ВВЕДЕНИЕ", page=3), made(5, AIM, page=3),
+                          made(6, SECTION, page=4), made(7, TEXT, page=4))
+        stitch.attach(doc, layout)
+        self.assertEqual([b.page for b in doc.blocks], [1, 2, 2, 2, 3, 3, 4, 4])
+        self.assertTrue(all(b.found for b in doc.blocks))
+        self.assertEqual(stitch._contents(layout.blocks), {2, 3})
+
+    def test_the_entries_of_a_contents_of_two_pages_stand_on_their_own_pages(self):
+        """The field of the contents is flagged by the reader; its entries are looked for among
+        the lines of the contents only — on the page where each of them is."""
+        first, second, third = "ВВЕДЕНИЕ……3", "1 Название раздела……4", "1.1 Название подраздела……4"
+        doc = source(made(0, TITLE, kind="title"), made(1, "СОДЕРЖАНИЕ", kind="struct"),
+                     made(2, first, in_toc=True), made(3, second, in_toc=True), made(4, third, in_toc=True),
+                     made(5, "ВВЕДЕНИЕ", kind="struct"), made(6, AIM))
+        layout = pages_of(3, made(0, TITLE, page=1), made(1, "СОДЕРЖАНИЕ", page=2),
+                          made(2, first, page=2), made(3, second, page=2), made(4, third, page=3),
+                          made(5, "ВВЕДЕНИЕ", page=3), made(6, AIM, page=3))
+        stitch.attach(doc, layout)
+        self.assertEqual([b.page for b in doc.blocks], [1, 2, 2, 2, 3, 3, 3])
+        self.assertTrue(all(b.found for b in doc.blocks))
+
+    def test_a_page_number_or_a_running_head_between_the_entries_does_not_end_the_contents(self):
+        entries = ("ВВЕДЕНИЕ……3", "1 Название раздела……4", "1.1 Название подраздела……4")
+        doc = source(made(0, TITLE, kind="title"), made(1, "СОДЕРЖАНИЕ", kind="struct"),
+                     made(2, entries[0], in_toc=True), made(3, entries[1], in_toc=True),
+                     made(4, entries[2], in_toc=True), made(5, "ВВЕДЕНИЕ", kind="struct"), made(6, AIM))
+        head = "Название работы, вынесенное в колонтитул"
+        doc.docx.sections.append(Section(header_text=head))
+        layout = pages_of(3, made(0, TITLE, page=1), made(1, "СОДЕРЖАНИЕ", page=2),
+                          made(2, entries[0], page=2), made(3, entries[1], page=2), made(4, "3", page=3),
+                          made(5, head, page=3), made(6, entries[2], page=3),
+                          made(7, "ВВЕДЕНИЕ", page=3), made(8, AIM, page=3))
+        stitch.attach(doc, layout)
+        self.assertEqual(stitch._contents(layout.blocks, {stitch._key(head)}), {2, 3, 6})
+        self.assertEqual([b.page for b in doc.blocks], [1, 2, 2, 2, 3, 3, 3])
+        self.assertTrue(all(b.found for b in doc.blocks))
 
     def test_text_that_is_not_on_the_pages_stays_with_its_neighbour(self):
         doc = source(made(0, TITLE, kind="title"), made(1, "Этот текст скрыт в документе и не печатается"),
@@ -94,7 +143,7 @@ class Attach(unittest.TestCase):
         """The sheet of the assignment says «Содержание работы — …»; the heading is on the next page."""
         line = "СОДЕРЖАНИЕ РАБОТЫ — обзор, модель, проверка"
         doc = source(made(0, TITLE, kind="title"), made(1, line),
-                     made(2, "СОДЕРЖАНИЕ", kind="struct", struct="СОДЕРЖАНИЕ"), made(3, AIM))
+                     made(2, "СОДЕРЖАНИЕ", kind="struct"), made(3, AIM))
         layout = pages_of(3, made(0, TITLE, page=1, kind="title"), made(1, line, page=2),
                           made(2, "СОДЕРЖАНИЕ", page=3, kind="struct"), made(3, AIM, page=3))
         stitch.attach(doc, layout)
@@ -136,7 +185,7 @@ class Attach(unittest.TestCase):
         It is on page 2, and the text after it is still looked for there."""
         row, caption = "Код паспорта Паспорт Один-к-одному Числовой", "Таблица 5 — Структура отношения «Паспорт»"
         doc = source(made(0, TITLE, kind="title"), made(1, "Паспорт"), made(2, TEXT),
-                     made(3, caption, kind="caption", caption="tab"), made(4, AIM))
+                     made(3, caption, kind="caption"), made(4, AIM))
         layout = pages_of(4, made(0, TITLE, page=1), made(1, row, page=2), made(2, TEXT, page=2),
                           made(3, "Таблица 4 — Структура отношения «Полис»", page=3), made(4, caption, page=4),
                           made(5, AIM, page=4))
@@ -148,7 +197,7 @@ class Attach(unittest.TestCase):
         it stays with the block before it, and the text of page 2 is found on page 2 all the same."""
         caption = "Таблица 5 — Структура отношения «Паспорт»"
         doc = source(made(0, TITLE, kind="title"), made(1, "Паспорт"), made(2, TEXT),
-                     made(3, caption, kind="caption", caption="tab"), made(4, AIM))
+                     made(3, caption, kind="caption"), made(4, AIM))
         layout = pages_of(4, made(0, TITLE, page=1), made(2, TEXT, page=2), made(1, "Паспорт", page=4),
                           made(3, caption, page=4), made(4, AIM, page=4))
         stitch.attach(doc, layout)
@@ -193,73 +242,64 @@ class Attach(unittest.TestCase):
         self.assertEqual(stitch._in_order({0: [2, 0], 1: [1, 0], 2: [3, 0]}), {0})
         self.assertEqual(stitch._in_order({0: [1, 0], 1: [1, 5], 2: [4, 0]}), set())
 
+    def test_a_picture_takes_the_page_of_its_caption(self):
+        """A picture alone on its line has no text; the caption under it is what is looked for."""
+        doc = source(made(0, TITLE, kind="title"), made(1, AIM), made(2, IMG, images=[_image()]),
+                     made(3, "Рисунок 1 — Схема объекта"), made(4, TEXT))
+        layout = pages_of(2, made(0, TITLE, page=1), made(1, AIM, page=1), made(2, IMG, page=2, images=[_image()]),
+                          made(3, "Рисунок 1 — Схема объекта", page=2), made(4, TEXT, page=2))
+        stitch.attach(doc, layout)
+        self.assertEqual([b.page for b in doc.blocks], [1, 1, 2, 2, 2])
+        self.assertFalse(doc.blocks[2].found)
 
-class PageRules(unittest.TestCase):
-    """The rules compare only blocks whose page was read in the rendering (``found``)."""
+    def test_a_picture_does_not_follow_a_line_that_only_begins_like_a_caption(self):
+        """«Рисунку 1 соответствует график…» is a line of the text, not the caption of the picture."""
+        line = "Рисунку 1 соответствует график зависимости, построенный по данным таблицы"
+        doc = source(made(0, TITLE, kind="title"), made(1, AIM, page=1), made(2, IMG, images=[_image()]),
+                     made(3, line))
+        layout = pages_of(2, made(0, TITLE, page=1), made(1, AIM, page=1), made(2, IMG, page=2, images=[_image()]),
+                          made(3, line, page=2))
+        stitch.attach(doc, layout)
+        self.assertEqual(doc.blocks[2].page, 1)
 
-    def stitched(self, *blocks) -> Ctx:
-        doc = Document("work.docx", list(blocks), docx=DocxInfo(), pdf=PdfInfo(pages=6))
-        return context(doc)
 
-    def test_heading_that_stayed_the_last_line_of_a_page(self):
-        ctx = self.stitched(made(0, TEXT, page=4, found=True),
-                            made(1, "2 Второй раздел", page=4, kind="heading", level=1, found=True),
-                            made(2, AIM, page=5, found=True))
-        check_orphans(ctx, ctx)
-        self.assertEqual([i.rule for i in ctx.find.items], ["HD-19"])
-        self.assertEqual(ctx.find.items[0].page, 4)
+def _image():
+    return Image()
 
-    def test_heading_followed_by_its_text_on_the_same_page(self):
-        ctx = self.stitched(made(0, "2 Второй раздел", page=4, kind="heading", level=1, found=True),
-                            made(1, AIM, page=4, found=True))
-        check_orphans(ctx, ctx)
-        self.assertEqual(ctx.find.items, [])
 
-    def test_heading_whose_page_is_only_inherited_is_not_judged(self):
-        ctx = self.stitched(made(0, "2 Второй раздел", page=4, kind="heading", level=1),
-                            made(1, AIM, page=5, found=True))
-        check_orphans(ctx, ctx)
-        self.assertEqual(ctx.find.items, [])
+@unittest.skipUnless(HAVE_PDF, NEED)
+class WordFileToPages(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
 
-    def test_name_of_a_table_on_another_page_than_the_table(self):
-        ctx = self.stitched(made(0, "Таблица 1 — Данные объекта", page=4, kind="caption", caption="tab",
-                                 found=True),
-                            made(1, "Параметр", page=5, in_table=True, kind="cell", found=True))
-        check_orphans(ctx, ctx)
-        self.assertEqual([i.rule for i in ctx.find.items], ["TAB-10"])
+    def tearDown(self):
+        self.tmp.cleanup()
 
-    def test_caption_of_a_picture_on_another_page(self):
-        ctx = self.stitched(made(0, TEXT, page=4, found=True))
-        layout = pages_of(
-            5,
-            made(0, IMG, page=4, images=[Image()]),
-            made(1, CAPTION, page=5, kind="caption", caption="fig"),
-            made(2, TEXT, page=5))
-        check_orphans(ctx, context(layout))
-        self.assertEqual([(i.rule, i.page) for i in ctx.find.items], [("FIG-12", 5)])
-
-    def test_caption_next_to_its_picture(self):
-        # the caption under the picture, or typed above it: both are one figure on one page
-        for pair in ((made(0, IMG, page=4, images=[Image()]), made(1, CAPTION, page=4, kind="caption", caption="fig")),
-                     (made(0, CAPTION, page=4, kind="caption", caption="fig"), made(1, IMG, page=4, images=[Image()]))):
-            ctx = self.stitched(made(0, TEXT, page=4, found=True))
-            check_orphans(ctx, context(pages_of(4, *pair)))
-            self.assertEqual(ctx.find.items, [])
-
-    def test_blank_page(self):
-        ctx = self.stitched(made(0, TEXT, page=3, found=True))
-        ctx.doc.pdf.blank_pages = [2]
-        check_empty_pages(ctx)
-        self.assertEqual([(i.rule, i.page) for i in ctx.find.items], [("PG-05", 2)])
-        self.assertIn("2", ctx.find.items[0].message)
-
-    def test_no_blank_pages_and_a_scan(self):
-        ctx = self.stitched(made(0, TEXT, page=3, found=True))
-        check_empty_pages(ctx)
-        self.assertEqual(ctx.find.items, [])
-        ctx.doc.pdf.blank_pages, ctx.doc.pdf.scanned = [2], True
-        check_empty_pages(ctx)
-        self.assertEqual(ctx.find.items, [])
+    def test_a_word_file_takes_the_pages_of_its_printed_sheets(self):
+        path = self.dir / "course.docx"
+        path.write_bytes(h.course_work_bytes())
+        doc = DocxReader(str(path)).read()
+        self.assertIsNone(doc.pages)
+        pdf = mk.work_pdf(self.dir / "course.pdf")
+        found = stitch.attach(doc, PdfReader(str(pdf)).read())
+        self.assertEqual((doc.pages, doc.pages_exact), (7, True))
+        # title sheet; «СОДЕРЖАНИЕ» and its five entries; introduction with four paragraphs;
+        # the section (seven blocks); the picture with its caption and the table; conclusion;
+        # list of sources
+        self.assertEqual([b.page for b in doc.blocks], [1] * 14 + [2] * 6 + [3] * 5 + [4] * 6 + [5] * 9
+                         + [6] * 3 + [7] * 3)
+        # not looked up: the three empty lines of the title sheet, the picture and the two
+        # one-digit cells — they take the page of their neighbour
+        self.assertEqual(found, len(doc.blocks) - 3 - 1 - 2)
+        starting = lambda text: next(b for b in doc.blocks  # noqa: E731
+                                     if not b.in_toc and b.visible.startswith(text))   # not an entry of the contents
+        for opener in ("СОДЕРЖАНИЕ", "ВВЕДЕНИЕ", "1 Название раздела", "ЗАКЛЮЧЕНИЕ",
+                       "СПИСОК ИСПОЛЬЗОВАННЫХ"):
+            self.assertTrue(starting(opener).starts_page, opener)
+        picture = next(b for b in doc.blocks if b.images)
+        self.assertEqual((picture.page, picture.found, starting("Рисунок 1 — Схема объекта").page),
+                         (5, False, 5))
 
 
 if __name__ == "__main__":

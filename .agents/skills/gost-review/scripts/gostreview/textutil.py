@@ -54,6 +54,17 @@ def clip(text: str, limit: int) -> str:
     return (text[:cut] if cut > limit // 2 else text[:limit]).rstrip(" ,;:.-") + "…"
 
 
+def edge(text: str, width: int, side: str) -> str:
+    """``width`` characters of the end (``side`` «right») or of the beginning («left») of ``text``,
+    whole words: the word the cut falls into is dropped — unless it is the first word there."""
+    if len(text) <= width:
+        return text
+    part = text[-width:] if side == "right" else text[:width]
+    if " " not in part:
+        return part
+    return part.split(" ", 1)[1] if side == "right" else part.rsplit(" ", 1)[0]
+
+
 def split_number(number: str | None) -> tuple[str, list[int]]:
     """("А", [3]) for "А.3", ("", [2, 1]) for "2.1", ("", []) for None."""
     number = (number or "").strip()
@@ -180,7 +191,7 @@ STRUCTS = [
      re.compile(r"^(ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ|ТЕРМИНЫ, ОПРЕДЕЛЕНИЯ И СОКРАЩЕНИЯ|ОПРЕДЕЛЕНИЯ И "
                 r"СОКРАЩЕНИЯ|ТЕРМИНЫ И СОКРАЩЕНИЯ)$"), "ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ"),
     ("ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ",
-     re.compile(r"^(ПЕРЕЧЕНЬ )?(СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ|СОКРАЩЕНИЙ|УСЛОВНЫХ ОБОЗНАЧЕНИЙ|"
+     re.compile(r"^(?:(?:ПЕРЕЧЕНЬ|СПИСОК) )?(СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ|СОКРАЩЕНИЙ|УСЛОВНЫХ ОБОЗНАЧЕНИЙ|"
                 r"ОБОЗНАЧЕНИЙ И СОКРАЩЕНИЙ|СОКРАЩЕНИЯ И ОБОЗНАЧЕНИЯ|УСЛОВНЫХ ОБОЗНАЧЕНИЙ И "
                 r"СОКРАЩЕНИЙ)$"), "ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ"),
     ("ВВЕДЕНИЕ", re.compile(r"^ВВЕДЕНИЕ$"), None),
@@ -191,6 +202,9 @@ STRUCTS = [
                 r"БИБЛИОГРАФИЧЕСКИЙ СПИСОК|БИБЛИОГРАФИЯ|ЛИТЕРАТУРА|РЕКОМЕНДУЕМАЯ ЛИТЕРАТУРА)$"),
      "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ"),
 ]
+# the structural elements that stand on the sheets before the first part of the work and are not
+# written into the contents: the contents does not name the abstract
+NOT_IN_TOC = ("РЕФЕРАТ",)
 STRUCT_TITLES = {"СОДЕРЖАНИЕ": "содержание", "РЕФЕРАТ": "реферат", "СПИСОК ИСПОЛНИТЕЛЕЙ": "список "
                   "исполнителей", "ТЕРМИНЫ И ОПРЕДЕЛЕНИЯ": "термины и определения",
                   "ПЕРЕЧЕНЬ СОКРАЩЕНИЙ И ОБОЗНАЧЕНИЙ": "перечень сокращений и обозначений",
@@ -244,3 +258,39 @@ def numbers_in(value: str) -> list[int]:
         elif part.isdigit():
             out.append(int(part))
     return out
+
+
+def plural(n: int, one: str, few: str, many: str) -> str:
+    """«1 строка, 2 строки, 5 строк, 21 строка»."""
+    n10, n100 = n % 10, n % 100
+    if n10 == 1 and n100 != 11:
+        return one
+    if 2 <= n10 <= 4 and not 12 <= n100 <= 14:
+        return few
+    return many
+
+
+def span(pages) -> str:
+    """«3, 5–9, 12»: pages in order, three and more in a row as a range. Pages that are not
+    in a row are named one by one — «28, 30» is never shown as «28–30»."""
+    out: list = []
+    for page in sorted({p for p in pages if p is not None}):
+        if out and isinstance(out[-1], list) and page == out[-1][-1] + 1:
+            out[-1].append(page)
+        else:
+            if out and isinstance(out[-1], list):
+                out[-1] = _run(out[-1])
+            out.append([page])
+    if out and isinstance(out[-1], list):
+        out[-1] = _run(out[-1])
+    return ", ".join(out)
+
+
+def _run(pages: list) -> str:
+    return ", ".join(str(p) for p in pages) if len(pages) < 3 else f"{pages[0]}–{pages[-1]}"
+
+
+def pages_word(pages, word: str = "с.") -> str:
+    """«с. 3, 5–9»; an empty string when there are none."""
+    pages = sorted({p for p in pages if p is not None})
+    return f"{word} {span(pages)}" if pages else ""

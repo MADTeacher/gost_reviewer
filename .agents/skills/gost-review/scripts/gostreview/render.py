@@ -5,6 +5,10 @@ and LibreOffice is not assumed to exist on the target machine. The document is
 copied into a work directory first, so Word never touches the student's file
 (no lock file next to it, nothing in «recent files»); it is opened read-only
 with macros disabled, and a macro-enabled ``.docm`` is refused altogether.
+
+The pages are written as pictures for the one who checks them: a page in full,
+in a gutter to its left the numbers of the rows of its passport (``marks``);
+and a part of a page at a higher resolution, to make out a glyph (``crop``).
 """
 from __future__ import annotations
 
@@ -20,8 +24,14 @@ SCRIPT = Path(__file__).resolve().with_name("docx_to_pdf.ps1")
 WORD_INPUTS = (".docx", ".doc", ".dotx", ".rtf")     # what can be rendered through Word
 REFUSED = (".docm", ".dotm")                          # documents with macros are not opened
 COPY = "gost-review-copy"                             # + the extension of the source: what Word opens
-PDF_NAME = "gost-review-render.pdf"
+PDF_NAME = "render.pdf"                                  # kept in the work directory: for zoom
 PNG_DPI = 110
+ZOOM_DPI = 300                                          # a part of a page, to make out a glyph
+GUTTER_CM = 1.1                                         # the strip left of a page, for the numbers of its rows
+LABEL_PT = 9.0                                          # the size of these numbers
+TICK_PT = 14                                            # how far a number's line reaches into the margin
+LABEL_COLOUR = (0.16, 0.22, 0.42)
+RULE_COLOUR = (0.62, 0.68, 0.80)
 
 
 class RenderError(RuntimeError):
@@ -87,8 +97,10 @@ def _drop_orphans(before: dict[int, str]) -> None:
             subprocess.run(["taskkill", "/PID", str(pid), "/F"], capture_output=True)
 
 
-def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 240) -> str:
-    """Renders a Word document to ``work_dir/gost-review-render.pdf`` and returns the path."""
+def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 240,
+           copied: bool = False) -> str:
+    """Renders a Word document to ``work_dir/render.pdf`` and returns the path. ``copied``: ``src``
+    is already the copy standing in ``work_dir`` — it is not copied once more."""
     src, work_dir = Path(src), Path(work_dir)
     ext = src.suffix.lower()
     if ext in REFUSED:
@@ -102,7 +114,8 @@ def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 2
     _powershell()
     work_dir.mkdir(parents=True, exist_ok=True)
     copy = work_dir / (COPY + ext)
-    shutil.copyfile(src, copy)
+    if not copied:
+        shutil.copyfile(src, copy)
     out = work_dir / PDF_NAME
     before = _word_windows()
     try:
@@ -120,13 +133,28 @@ def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 2
     return str(out)
 
 
+def _pymupdf():
+    try:
+        import pymupdf
+    except ImportError:
+        import fitz as pymupdf  # noqa: F401  (the old name of the same package)
+    return pymupdf
+
+
 def to_png(pdf_path: str | os.PathLike, out_dir: str | os.PathLike, dpi: int = PNG_DPI,
-           pages=None) -> list[str]:
-    """Writes ``page-NN.png`` for the pages (all by default) and returns their paths."""
+           pages=None, marks: dict | None = None) -> list[str]:
+    """Writes ``page-NN.png`` for the pages (all by default) and returns their paths.
+
+    ``marks`` — ``{page: [(y, text), …]}``, ``y`` in points from the top of the sheet: short
+    labels that stand in a gutter added to the left of the page, level with what they name —
+    the numbers of the rows of its passport, so that the picture and the table speak of one
+    and the same line. Without ``marks`` the page is written as it is.
+    """
     from .pdf_model import open_pdf
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     document = open_pdf(str(pdf_path))
+    frame = _pymupdf().open() if marks else None
     try:
         wanted = set(pages) if pages else None
         made = []
@@ -134,8 +162,58 @@ def to_png(pdf_path: str | os.PathLike, out_dir: str | os.PathLike, dpi: int = P
             if wanted is not None and number not in wanted:
                 continue
             target = out_dir / f"page-{number:02d}.png"
-            document[number - 1].get_pixmap(dpi=dpi).save(str(target))
+            if frame is not None:
+                page = _framed(frame, document, number, marks.get(number) or ())
+                page.get_pixmap(dpi=dpi).save(str(target))
+                frame.delete_page(0)
+            else:
+                document[number - 1].get_pixmap(dpi=dpi).save(str(target))
             made.append(str(target))
         return made
     finally:
         document.close()
+        if frame is not None:
+            frame.close()
+
+
+def _framed(frame, document, number: int, marks):
+    """One page of ``document`` on a sheet of its own, wider by the gutter with the labels.
+    Nothing is done to ``document``: it is shown, as a picture of it."""
+    pymupdf = _pymupdf()
+    source = document[number - 1]
+    rect = source.rect
+    gutter = GUTTER_CM * 72 / 2.54
+    page = frame.new_page(width=rect.width + gutter, height=rect.height)
+    page.show_pdf_page(pymupdf.Rect(gutter, 0, gutter + rect.width, rect.height), document, number - 1)
+    for y, text in marks:
+        y = min(max(y, LABEL_PT), rect.height - 2)
+        width = pymupdf.get_text_length(text, fontname="helv", fontsize=LABEL_PT)
+        page.insert_text((gutter - 6 - width, y), text, fontname="helv", fontsize=LABEL_PT, color=LABEL_COLOUR)
+        page.draw_line(pymupdf.Point(gutter - 4, y), pymupdf.Point(gutter + TICK_PT, y),
+                       color=RULE_COLOUR, width=0.4)
+    page.draw_line(pymupdf.Point(gutter, 0), pymupdf.Point(gutter, rect.height),
+                   color=RULE_COLOUR, width=0.6)
+    return page
+
+
+def crop(pdf_path: str | os.PathLike, page: int, box_cm, out_path: str | os.PathLike,
+         dpi: int = ZOOM_DPI) -> str:
+    """A part of one page at ``dpi``: ``box_cm`` = ``[x0, y0, x1, y1]`` in centimetres from the
+    top-left corner of the sheet. What is asked beyond the sheet is cut off. Returns the path."""
+    from .pdf_model import CM, open_pdf
+    pymupdf = _pymupdf()
+    document = open_pdf(str(pdf_path))
+    try:
+        if not 1 <= page <= document.page_count:
+            raise RenderError(f"в отрендеренных страницах нет листа {page} (их {document.page_count})")
+        source = document[page - 1]
+        x0, y0, x1, y1 = box_cm
+        clip = pymupdf.Rect(x0 * CM, y0 * CM, x1 * CM, y1 * CM) & source.rect
+        if clip.is_empty:
+            raise RenderError(f"указанная область не пересекается с листом {page}")
+        out_path = Path(out_path)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        source.get_pixmap(dpi=dpi, clip=clip).save(str(out_path))
+    finally:
+        document.close()
+    return str(out_path)

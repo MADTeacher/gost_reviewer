@@ -5,8 +5,8 @@ come from the text spans; a table is what PyMuPDF finds between ruled lines, or
 a run of rows whose pieces keep their columns; paragraphs are guessed from
 indents, line lengths and line pitch; page numbers are the digits that stand
 alone at the top or the bottom of the page. The result is the same list of
-blocks the DOCX reader produces, so the text-level checks do not know the
-difference.
+blocks the DOCX reader produces, so what is read from the text does not know
+the difference.
 """
 from __future__ import annotations
 
@@ -121,12 +121,15 @@ def open_pdf(path: str):
     try:
         document = pymupdf.open(path)
     except Exception as exc:  # noqa: BLE001 — what the library throws differs from version to version
-        raise BadPdf("файл не читается как PDF "
-                     f"({str(exc).splitlines()[0][:120]})") from exc
-    if document.needs_pass:
-        document.close()
-        raise BadPdf("PDF защищён паролем — снимите защиту и повторите проверку.")
-    return document
+        why = str(exc).splitlines()[0][:120]
+    else:
+        if document.needs_pass:
+            document.close()
+            raise BadPdf("PDF защищён паролем — снимите защиту и повторите проверку.")
+        return document
+    # Raised outside the ``except`` on purpose: the library's own exception keeps the half-opened
+    # file in hand for as long as it lives — and on Windows a file in hand cannot be deleted.
+    raise BadPdf(f"файл не читается как PDF ({why})")
 
 
 OPAQUE_FONT = re.compile(r"^(?:CIDFont\+)?[A-Za-z]{0,3}[._]?\d{0,3}$")   # «F1», «CIDFont+F2»: not a name
@@ -241,6 +244,12 @@ def _text_line(line: dict, page: int, alias: dict) -> _Line | None:
                         mono=bool(flags & MONO) or is_mono(font)))
         at.append(span["bbox"][0])
     x0, y0, x1, y1 = line["bbox"]
+    tail = segs[-1].text
+    spaces = len(tail) - len(tail.rstrip(" "))
+    if spaces:
+        # Word ends a justified line with a space that is not printed: it must not stretch
+        # the line into the margin. The width of a space is taken from the face
+        x1 -= spaces * (0.55 if segs[-1].mono else 0.25) * (segs[-1].size or main)
     base = max((s for s in real if s["size"] == main), key=lambda s: len(s["text"]))["origin"][1]
     if tuple(line.get("dir") or (1, 0)) != (1, 0):
         base = y0                                 # turned text is placed by its top edge
@@ -264,6 +273,61 @@ def _glue(row: _Line, line: _Line) -> None:
     row.y0, row.y1 = min(row.y0, line.y0), max(row.y1, line.y1)
     row.size = max(row.size, line.size)
     row.bold = (row.bold * chars + line.bold * other) / (chars + other) if chars + other else 0.0
+
+
+def _by_columns(line: _Line, columns: list[tuple[float, float]], words: list) -> list[_Line]:
+    """A line PyMuPDF read across the boundary of two columns of its table, cut where the next
+    column begins («Платформа Тип» in neighbouring cells of the header row). ``words`` are the
+    words of the page as PyMuPDF lists them: (x0, y0, x1, y1, text, …)."""
+    if not columns or not line.text.strip():
+        return [line]
+    mine = sorted((w for w in words if line.y0 <= (w[1] + w[3]) / 2 <= line.y1
+                   and line.x0 - 1 <= w[0] and w[2] <= line.x1 + 1), key=lambda w: w[0])
+    if len(mine) < 2:
+        return [line]
+    text, pos, cuts, before, edge = line.text, 0, [], None, line.x0
+    for x0, _y0, x1, _y1, word, *_rest in mine:
+        while pos < len(text) and text[pos].isspace():
+            pos += 1
+        if not text.startswith(word, pos):
+            return [line]                        # a soft hyphen, a picture: the words are not the text
+        middle = (x0 + x1) / 2
+        col = next((c for c, (left, right) in enumerate(columns) if left <= middle <= right), None)
+        if col is not None and before is not None and col != before:
+            cuts.append((pos, edge, x0))         # where the next column's text begins
+        before, edge = col, x1
+        pos += len(word)
+    if not cuts:
+        return [line]
+    out, start, left = [], 0, line.x0
+    for at, right, x0 in cuts + [(len(text), line.x1, line.x1)]:
+        piece = _cut(line, start, at)
+        if piece is not None:
+            piece.x0, piece.x1 = left, right
+            out.append(piece)
+        start, left = at, x0
+    return out
+
+
+def _cut(line: _Line, start: int, end: int) -> _Line | None:
+    """The characters ``start:end`` of a line as a line of their own (without outer spaces)."""
+    text = line.text[start:end]
+    start += len(text) - len(text.lstrip())
+    end -= len(text) - len(text.rstrip())
+    if end <= start:
+        return None
+    segs, at, pos = [], [], 0
+    for seg, x in zip(line.segs, line.at):
+        stop = pos + len(seg.text)
+        if stop > start and pos < end:
+            piece = seg.text[max(start, pos) - pos:min(end, stop) - pos]
+            if piece:
+                segs.append(replace(seg, text=piece))
+                at.append(x)
+        pos = stop
+    made = _Line(line.page, segs, at or [line.x0], line.x0, line.x1, line.y0, line.y1, line.base, line.size)
+    made.bold = made.bold_share()
+    return made
 
 
 def _overlap(one: tuple, other: tuple) -> float:
@@ -308,6 +372,8 @@ class PdfReader:
         self.width: dict[int, float] = {}
         self.height: dict[int, float] = {}
         self.numbers: dict[int, int] = {}
+        self.number_rows: dict[int, _Line] = {}        # the row the page number was read from
+        self.block_rows: dict[int, list[_Line]] = {}   # block idx -> the rows it was made of
         self.number_at: Counter = Counter()
         self.decorated = 0                           # page numbers with a dot, dashes and the like
         self.running: list[str] = []
@@ -345,6 +411,19 @@ class PdfReader:
                         self.alias[key] = family
 
     def read(self) -> Document:
+        try:
+            document = self._read()
+        finally:
+            self.close()                          # everything is read; the file must not stay locked
+        return document
+
+    def close(self) -> None:
+        """Lets the file go. ``read`` closes it itself — after success and after a failure alike:
+        the teacher's file must not stay locked because a page could not be read."""
+        if not self.pdf.is_closed:
+            self.pdf.close()
+
+    def _read(self) -> Document:
         self._font_aliases()
         for index, page in enumerate(self.pdf):
             self._page(page, index + 1)
@@ -366,7 +445,6 @@ class PdfReader:
         if document.pdf.scanned:
             document.notes.append("В PDF нет текстового слоя (скан): проверены только страницы, поля "
                                   "и номера страниц; остальное смотрите по изображениям.")
-        self.pdf.close()                      # everything is read; the file must not stay locked
         return document
 
     # ---- one page ----------------------------------------------------------------------
@@ -470,6 +548,10 @@ class PdfReader:
         except Exception:
             return
         page_tables = []
+        try:
+            words = page.get_text("words") if found.tables else []
+        except Exception:
+            words = []
         for table in found.tables:
             x0, y0, x1, y1 = table.bbox
             cells = [tuple(c) for c in table.cells if c]
@@ -480,6 +562,13 @@ class PdfReader:
             index = len(self.tables)
             bands = sorted({(round(c[1], 1), round(c[3], 1)) for c in cells})
             columns = sorted({(round(c[0], 1), round(c[2], 1)) for c in cells})
+            # a line read across two columns of the table is cut at the boundary
+            split = [(line, _by_columns(line, columns, words)) for line in inside]
+            for line, pieces in reversed(split):
+                if len(pieces) > 1:
+                    at = next(i for i, other in enumerate(raw) if other is line)
+                    raw[at:at + 1] = pieces
+            inside = [piece for _line, pieces in split for piece in pieces]
             groups: dict[tuple, list[_Line]] = defaultdict(list)
             for line in inside:
                 line.used = True
@@ -536,6 +625,7 @@ class PdfReader:
                 continue
             row.used = True
             self.numbers[page] = value
+            self.number_rows[page] = row
             self.decorated += row.text.strip() != str(value)
             middle = (row.x0 + row.x1) / 2
             place = "center" if abs(middle - self.width[page] / 2) <= 1.0 * CM \
@@ -632,8 +722,11 @@ class PdfReader:
     def _borderless(self) -> None:
         by_page = defaultdict(list)
         for row in self.rows:
+            # a line that ends with a leader and a number is an entry of the contents: its page
+            # number stands in a column of its own, but it is no table
             if not row.used and not row.cell and row.parts and row.math() < 0.3 \
-                    and not FORMULA_NUMBER.fullmatch(row.parts[0].text.strip()):
+                    and not FORMULA_NUMBER.fullmatch(row.parts[0].text.strip()) \
+                    and not LEADER_END.search(row.text):
                 by_page[row.page].append(row)
         for rows in by_page.values():
             self._layout_table(rows)
@@ -863,22 +956,27 @@ class PdfReader:
         return block
 
     def _blocks(self) -> list[Block]:
-        made: list[tuple[tuple, Block]] = []
+        made: list[tuple[tuple, Block, list]] = []
         for table in self.tables:
             for (row, _col), lines in sorted(table["cells"].items()):
-                for group in self._cell_groups(lines):
+                # a row glued of several words is in the cell together with its pieces
+                pieces = {id(part) for line in lines for part in line.parts}
+                for group in self._cell_groups([line for line in lines if id(line) not in pieces]):
                     key = (table["y0"], row, group[0].x0)
-                    made.append((key, self._block(group, in_table=True, table_id=table["record"], row=row)))
+                    made.append((key, self._block(group, in_table=True, table_id=table["record"], row=row),
+                                 group))
         for group in self._paragraphs([row for row in self.rows if not row.used]):
-            made.append(((group[0].y0, group[0].x0), self._block(group)))
+            made.append(((group[0].y0, group[0].x0), self._block(group), group))
         for page, top, pic in self.pictures:
             block = Block(-1, IMG, [Seg(IMG, size=None)], page=page, page_exact=True, found=True,
                           images=[pic], lines=0, x0=pic.x0, x1=pic.x1, y0=pic.y0, y1=pic.y1)
-            made.append(((top, pic.x0 * CM), block))
+            made.append(((top, pic.x0 * CM), block, []))
         made.sort(key=lambda item: (item[1].page, item[0]))
-        blocks = [block for _key, block in made]
+        blocks = [block for _key, block, _lines in made]
         for index, block in enumerate(blocks):
             block.idx = index
+        # the rows every block was made of: the passport of a page goes through them
+        self.block_rows = {block.idx: lines for block, (_key, _block, lines) in zip(blocks, made)}
         for page in {block.page for block in blocks}:
             mine = [block for block in blocks if block.page == page]
             mine[0].starts_page = True

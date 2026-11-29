@@ -1,4 +1,5 @@
-"""The requirements the checks are parameterised with (references/spec.json)."""
+"""The requirements the rules are parameterised with (references/spec.json): the margins and the
+font, the kinds of the work and what each of them demands."""
 from __future__ import annotations
 
 import json
@@ -78,7 +79,8 @@ def kinds_markdown(spec: dict) -> str:
     out.append("|---|" + "---|" * len(order))
     for title, cell in rows:
         out.append(f"| {title} | " + " | ".join(cell(kinds[name]) for name in order) + " |")
-    out += ["", "Вид работы скрипт берёт из титульного листа, без титульного листа — из первых страниц; "
-                "иначе его задаёт параметр `--kind`. Если вид не определён, заголовки частей оцениваются "
-                "как мелкое замечание, остальное — по базовым правилам.", ""]
+    out += ["", "Вид работы называет тот, кто проверяет, — по титульному листу и первым листам работы; "
+                "он же записывает его в журнал проверки строкой «вид работы:» (команде `extract` вид "
+                "можно назвать параметром `--kind`). Если вид не определён, вид заголовков частей работы "
+                "и их начало не с нового листа — мелкое замечание, остальное — по базовым правилам.", ""]
     return "\n".join(out)

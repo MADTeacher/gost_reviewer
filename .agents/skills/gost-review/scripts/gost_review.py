@@ -6,12 +6,14 @@
 """Проверка оформления студенческой работы (только оформление, не содержание).
 
 Usage:
-    uv run gost_review.py РАБОТА.docx [--kind lab|practice|course|thesis] [--png] [--out отчёт.md]
-    python gost_review.py РАБОТА.pdf          # без uv: для PDF нужен пакет PyMuPDF
+    uv run --no-project --with pymupdf python -I gost_review.py extract РАБОТА.docx --work-dir КАТАЛОГ
+    python -I gost_review.py РАБОТА.pdf --no-render     # без uv: для PDF нужен пакет PyMuPDF
+    gost_review.py {find|zoom|journal|report|rules} …   # --help печатает всё
 
-Поддерживаются .docx, .doc и .pdf. Файл .docx читается напрямую (стили, поля,
-колонтитулы) и, если установлен Microsoft Word, рендерится через него, чтобы
-узнать настоящие страницы; PDF читается как есть. Отчёт — на русском, в Markdown.
+Поддерживаются .docx, .doc, .rtf и .pdf. Скрипт ничего не оценивает: он измеряет
+листы (документ Word рендерится через установленный Word, PDF читается как есть),
+пишет паспорт каждого листа, его изображение и указатели всей работы. Решения
+принимает тот, кто проверяет, — по журналу, из которого собирается отчёт.
 """
 import sys
 from pathlib import Path

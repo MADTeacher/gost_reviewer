@@ -38,7 +38,7 @@ def keyword(instr: str) -> str:
 
 class ParaState:
     __slots__ = ("segs", "hidden", "images", "formulas", "fields", "comments", "in_toc",
-                 "has_visible", "notes", "link_depth", "break_after", "direct")
+                 "has_visible", "notes", "link_depth", "break_after", "direct", "fills")
 
     def __init__(self):
         self.segs: list[Seg] = []
@@ -53,6 +53,7 @@ class ParaState:
         self.link_depth = 0
         self.break_after = False
         self.direct: Counter = Counter()      # run properties set directly, by characters
+        self.fills: Counter = Counter()       # highlight or shading, colour -> characters
 
     def add_direct(self, names, weight: int) -> None:
         for name in names:
@@ -62,9 +63,13 @@ class ParaState:
 class DocxReader:
     def __init__(self, path, name: str | None = None):
         self.pkg = Package(path)
-        self.fonts = Fonts(self.pkg.xml("word/theme/theme1.xml"))
-        self.styles = StyleBook(self.pkg, self.fonts)
-        self.numbering = Numbering(self.pkg, self.fonts)
+        try:
+            self.fonts = Fonts(self.pkg.xml("word/theme/theme1.xml"))
+            self.styles = StyleBook(self.pkg, self.fonts)
+            self.numbering = Numbering(self.pkg, self.fonts)
+        except BaseException:
+            self.pkg.close()                   # nobody else holds the package: its file must not stay locked
+            raise
         self.info = DocxInfo()
         self.doc = Document(name or self.pkg.path.name, docx=self.info)
         self.stack: list[dict] = []          # open complex fields, possibly across paragraphs
@@ -95,6 +100,10 @@ class DocxReader:
         self.finish()
         return self.doc
 
+    def close(self) -> None:
+        """Closes the file it read — the teacher's file is not held after the work is done."""
+        self.pkg.close()
+
     def blocks_all(self) -> list:
         return self.doc.blocks
 
@@ -111,6 +120,7 @@ class DocxReader:
         if settings is not None:
             self.info.auto_hyphenation = flag(kid(settings, "autoHyphenation"))
             self.info.track_revisions = flag(kid(settings, "trackRevisions"))
+            self.info.even_odd_headers = flag(kid(settings, "evenAndOddHeaders"))
         comments = self.pkg.xml("word/comments.xml")
         for c in kids(comments, "comment"):
             self.comment_texts[attr(c, "id")] = (
@@ -195,17 +205,20 @@ class DocxReader:
         sid = cval(ppr, "pStyle")
         base_r, base_p = self.styles.para_fmt(sid)
         direct = parse_ppr(ppr, base_r.get("size") or 12)
-        props = {**base_p, **direct}
+        props = dict(base_p)
         num_id = direct.get("numId", base_p.get("numId"))
         ilvl = int(direct.get("ilvl", base_p.get("ilvl") or 0))
         marker = marker_kind = None
         if num_id not in (None, "", "0"):
             lvl = self.numbering.level(num_id, ilvl)
             if lvl:
-                props.update(lvl["ppr"])
-            got = self.numbering.next_marker(num_id, ilvl)
-            if got:
-                marker, marker_kind = got
+                # what the list level sets stands over the style, but under what the paragraph
+                # sets itself: an indent typed on the paragraph is the one Word shows
+                props.update({k: v for k, v in lvl["ppr"].items() if k not in direct})
+                got = self.numbering.next_marker(num_id, ilvl)
+                if got:
+                    marker, marker_kind = got
+        props.update(direct)
 
         ctx = ParaState()
         self.cur = ctx
@@ -217,6 +230,7 @@ class DocxReader:
         chars = sum(len(s.text) for s in ctx.segs if s.text.strip() and s.text != IMG)
         run_direct = sorted(k for k, n in ctx.direct.items() if n >= 0.3 * max(1, chars))
         para_direct = sorted("p:" + DIRECT_PARAGRAPH[k] for k in DIRECT_PARAGRAPH if k in direct)
+        level = self.numbering.level(num_id, ilvl) if marker else None
         block = Block(idx, "".join(s.text for s in ctx.segs), ctx.segs, self.page,
                       style=self.styles.styles[sid].name if sid in self.styles.styles else None,
                       align=props.get("align"), line=props.get("line"),
@@ -228,7 +242,13 @@ class DocxReader:
                       marker=marker, marker_kind=marker_kind, in_toc=ctx.in_toc,
                       comments=ctx.comments, hidden=ctx.hidden,
                       break_after=ctx.break_after, direct=run_direct + para_direct,
-                      no_hyphenation=bool(props.get("suppressAutoHyphens")))
+                      no_hyphenation=bool(props.get("suppressAutoHyphens")),
+                      before_pt=props.get("before_pt"), after_pt=props.get("after_pt"),
+                      keep_next=bool(props.get("keepNext")),
+                      marker_suff=level.get("suff") if level else None,
+                      revisions=dict(Counter(local(el.tag) for el in p.iter()
+                                             if local(el.tag) in REVISION_TAGS)),
+                      fills=dict(ctx.fills))
         self.doc.blocks.append(block)
 
         sect = kid(ppr, "sectPr")
@@ -263,6 +283,9 @@ class DocxReader:
         if fmt.get("vanish"):
             ctx.hidden.append(text)
             return
+        fill = fmt.get("highlight") or fmt.get("shade")
+        if fill and text.strip():
+            ctx.fills[str(fill).upper()] += len(text.strip())
         field = self.field_keyword()
         if field == "TOC":
             ctx.in_toc = True
@@ -320,6 +343,7 @@ class DocxReader:
 
     def note_field(self, kw: str, instr: str, ctx: ParaState) -> None:
         self.info.fields.append((kw, instr.strip()))
+        self.info.field_sites.append((kw, instr.strip(), len(self.doc.blocks)))
         if kw not in ctx.fields:
             ctx.fields.append(kw)
 
@@ -400,11 +424,19 @@ class DocxReader:
         self.emit(IMG, {}, ctx)
 
     # ---- sections, headers and footers -----------------------------------
-    def part_paragraph(self, p) -> tuple[str, list[tuple[str, str]], str | None]:
-        text, fields, stack = [], [], []
+    def part_paragraph(self, p) -> tuple[str, list[tuple[str, str]], str | None, list]:
+        """(text, fields, alignment, runs) of a paragraph of a header or a footer; a run is
+        (text, its formatting), so a white or a hidden page number is seen for what it is."""
+        text, fields, stack, runs = [], [], [], []
         for el in p.iter():
             n = local(el.tag)
-            if n == "fldChar":
+            if n == "r":
+                run = "".join(t.text or "" for t in kids(el, "t"))
+                if run:
+                    rpr = kid(el, "rPr")
+                    runs.append((run, self.styles.run_fmt(cval(kid(p, "pPr"), "pStyle"),
+                                                          cval(rpr, "rStyle"), rpr, None)))
+            elif n == "fldChar":
                 kind = attr(el, "fldCharType")
                 if kind == "begin":
                     stack.append({"instr": "", "phase": "instr"})
@@ -425,15 +457,16 @@ class DocxReader:
         ppr = kid(p, "pPr")
         _, pfmt = self.styles.para_fmt(cval(ppr, "pStyle"))
         jc = kid(ppr, "jc")
-        return "".join(text), fields, attr(jc, "val") if jc is not None else pfmt.get("align")
+        return "".join(text), fields, attr(jc, "val") if jc is not None else pfmt.get("align"), runs
 
     def header_footer(self, part: str | None):
         root = self.pkg.xml(part) if part else None
         if root is None:
-            return None, [], None
-        texts, fields, align = [], [], None
+            return None, [], None, []
+        texts, fields, align, runs = [], [], None, []
         for p in find_all(root, "p"):
-            text, pfields, palign = self.part_paragraph(p)
+            text, pfields, palign, pruns = self.part_paragraph(p)
+            runs += pruns
             lead = len(text) - len(text.lstrip("\t"))
             if pfields and align is None and any(k == "PAGE" for k, _ in pfields):
                 # the classic footer has no alignment: one tab centres the number, two push it right
@@ -444,7 +477,7 @@ class DocxReader:
             fields.extend(pfields)
             if text.strip():
                 texts.append(text.strip())
-        return " ".join(texts), fields, align
+        return " ".join(texts), fields, align, runs
 
     def add_section(self, sect, end_block: int) -> None:
         sec = Section(first_block=self.sec_start, last_block=end_block)
@@ -460,14 +493,22 @@ class DocxReader:
             sec.left = twips_cm(attr(mar, "left") or "1701")
         sec.title_page_special = flag(kid(sect, "titlePg"))
         pn = kid(sect, "pgNumType")
-        sec.page_start = int(cval(pn, "start")) if pn is not None and cval(pn, "start") else None
-        sec.page_format = cval(pn, "fmt") if pn is not None else None
+        # «<w:pgNumType w:start="2" w:fmt="lowerRoman"/>»: the number and the format are attributes
+        start = attr(pn, "start")
+        sec.page_start = int(start) if start is not None and start.isdigit() else None
+        sec.page_format = attr(pn, "fmt") if pn is not None else None
         sec.footer_own = False
         for ref in kids(sect, "footerReference", "headerReference"):
             rtype = attr(ref, "type") or "default"
-            text, fields, align = self.header_footer(
+            kind = "header" if local(ref.tag) == "headerReference" else "footer"
+            text, fields, align, runs = self.header_footer(
                 self.pkg.resolve("word/document.xml", attr(ref, "id")))
-            if local(ref.tag) == "footerReference":
+            # every header and footer of the section is kept, used or not: an «even» one is printed
+            # only when even and odd pages differ (settings), a «first» one — under «titlePg»
+            self.info.parts.append({"section": len(self.info.sections) + 1, "kind": kind,
+                                    "type": rtype, "text": text, "fields": fields,
+                                    "align": align, "runs": runs})
+            if kind == "footer":
                 if rtype == "default":
                     sec.footer_text, sec.footer_align = text, align
                     sec.footer_page_field = any(k == "PAGE" for k, _ in fields)
@@ -500,10 +541,6 @@ class DocxReader:
         info.role_styles = {s.name: s.role for s in self.styles.styles.values() if s.role}
         kws = [kw for kw, _ in info.fields]
         info.toc_field = "TOC" in kws
-        info.seq_fields = kws.count("SEQ")
-        info.page_fields = kws.count("PAGE")
-        info.ref_fields = sum(1 for k in kws if k in ("REF", "NOTEREF")) + \
-            (kws.count("PAGEREF") if not info.toc_field else 0)
         info.manual_breaks = sum(1 for b in blocks if b.break_after)
         info.empty_paragraphs = sum(1 for b in blocks if not b.visible and not b.images
                                     and not b.in_table)
