@@ -9,14 +9,14 @@ import json
 import sys
 from pathlib import Path
 
-from . import build_report, extract as extraction, journal as journals, render
+from . import build_report, express as express_pass, extract as extraction, journal as journals, render
 from .pdf_model import NeedPyMuPDF
 from .rules_meta import checklist_markdown, rules_markdown
 from .textutil import plural
 
 KINDS = extraction.KINDS
 REPORT_NAME = build_report.REPORT
-COMMANDS = ("extract", "find", "zoom", "journal", "report", "rules")
+COMMANDS = ("extract", "find", "zoom", "journal", "report", "rules", "express")
 USAGE = f"""Использование:
   gost_review.py extract ФАЙЛ [--work-dir КАТАЛОГ] [--kind ВИД] [--no-render] [--no-png] [--dpi N] [--json]
   gost_review.py ФАЙЛ [те же параметры]      — то же, что extract
@@ -24,6 +24,8 @@ USAGE = f"""Использование:
   gost_review.py zoom КАТАЛОГ --page N (--rows A-B | --box X0,Y0,X1,Y1) [--dpi N]
   gost_review.py journal КАТАЛОГ [--batch N] [--force]
   gost_review.py report КАТАЛОГ [--out ФАЙЛ] [--json]
+  gost_review.py express ФАЙЛ [--work-dir КАТАЛОГ] [--kind ВИД] [--no-render] [--dpi N]
+                         [--audit N] [--seed N] [--json]
   gost_review.py rules [--checklist]
 
 Виды работ: {", ".join(KINDS)}. Файл работы: .docx, .doc, .rtf, .pdf."""
@@ -61,6 +63,9 @@ WHAT = {
               "перечисляет, чего не хватает, и отчёт не пишет (код возврата 1).",
     "rules": "Напечатать таблицу всех правил с источниками (references/rules.md) — или, с --checklist, "
              "чек-лист страницы (references/page_checklist.md) — и выйти.",
+    "express": "Извлечь работу и решить измеримое кодом: журнал с готовыми решениями "
+               "(journal/pages-auto.md и journal/eye.md) плюс зрительный пакет — кропы, аудит 1–2 "
+               "листов и дайджест (express/eye-digest.md) для одного прохода проверяющего.",
 }
 
 
@@ -105,6 +110,20 @@ def _command(argv: list) -> int:
     elif name == "rules":
         parser.add_argument("--checklist", action="store_true",
                             help="чек-лист страницы вместо таблицы правил")
+    elif name == "express":
+        parser.add_argument("file", help="файл работы: .docx, .doc, .rtf или .pdf")
+        parser.add_argument("--work-dir", metavar="DIR",
+                            help="каталог работы (без него — временный каталог, его путь печатается)")
+        parser.add_argument("--kind", choices=KINDS, help="вид работы, если первые листы его не выдают")
+        parser.add_argument("--no-render", action="store_true",
+                            help="не рендерить документ Word: листы не измерены, кропов не будет")
+        parser.add_argument("--dpi", type=int, default=express_pass.CROP_DPI,
+                            help=f"разрешение листов и кропов (по умолчанию {express_pass.CROP_DPI})")
+        parser.add_argument("--audit", type=int, default=1, metavar="N",
+                            help=f"сколько листов взять на контрольный аудит (по умолчанию 1, "
+                                 f"не больше {express_pass.AUDIT_MAX})")
+        parser.add_argument("--seed", type=int, help="зерно выбора листов аудита (по умолчанию случайно)")
+        parser.add_argument("--json", action="store_true", help="результат в JSON")
     args = parser.parse_args(rest)
     try:
         if name == "extract":
@@ -117,6 +136,8 @@ def _command(argv: list) -> int:
             return _journal(args)
         if name == "report":
             return _report(args)
+        if name == "express":
+            return _express(args)
         sys.stdout.write(checklist_markdown() if args.checklist else rules_markdown() + "\n")
         return 0
     except extraction.InputError as exc:
@@ -153,6 +174,36 @@ def _extract(args) -> int:
     for note in work.notes:
         print(f"Замечание: {note}")
     print(f"Дальше: gost_review.py journal \"{work.work_dir}\" — начнёт журнал проверки.")
+    return 0
+
+
+def _express(args) -> int:
+    work = extraction.extract(args.file, args.kind, args.work_dir, True, not args.no_render, args.dpi)
+    if args.audit < 0:
+        raise extraction.WorkError("--audit: не меньше 0 листов")
+    summary = express_pass.prepare(work, args.audit, args.seed, args.dpi)
+    if args.json:
+        print(json.dumps(summary, ensure_ascii=False, indent=1))
+        return 0
+    kind = summary["kind"]
+    print(f"Каталог работы: {summary['work_dir']}")
+    print(f"Файл: {args.file} — листов {summary['pages']}; вид работы: "
+          f"{kind or 'не определён'} ({summary['kind_how']}).")
+    decided = summary["decided"]
+    print("Код решил: " + ", ".join(f"{k} — {v}" for k, v in decided.items()) + ".")
+    print(f"Сомнительных случаев: {summary['doubts']}; листы проверяющего: "
+          + (", ".join(f"с. {p}" for p in summary["agent_pages"]) or "нет")
+          + "; правила по тексту: " + (", ".join(summary["agent_whole"]) or "нет") + ".")
+    print(f"Кропы: {summary['crops']} в express/; дайджест зрительного прохода: {summary['digest']}.")
+    print(f"Аудит: " + (", ".join(f"с. {p}" for p in summary["audit"]) or "листы не выбраны")
+          + f" (зерно {summary['seed']}).")
+    for w in summary["warnings"]:
+        print(f"Замечание кода: {w}")
+    for note in summary["notes"]:
+        print(f"Замечание: {note}")
+    print(f"Дальше: один подагент зрительного прохода по дайджесту (промпт — "
+          f"references/eye_prompt.md навыка gost-review-express), затем "
+          f"gost_review.py report \"{summary['work_dir']}\".")
     return 0
 
 

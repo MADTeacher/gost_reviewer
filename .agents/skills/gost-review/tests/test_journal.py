@@ -192,7 +192,7 @@ class Skeleton(Temp):
             "строк в таблицах — 3; подпись таблицы — 1; номер страницы.",
             "Правила: PG-01, PG-02, PG-04, PG-06–PG-08, FT-01–FT-12, FT-14, NUM-02, NUM-06, FIG-01, FIG-02, "
             "FIG-07–FIG-09, FIG-12–FIG-18, TAB-01, TAB-02, TAB-06, TAB-07, TAB-09–TAB-13, CLN-08, CLN-09 "
-            "— из них на картинке: FIG-13–FIG-17, TAB-11–TAB-13, CLN-08, CLN-09",
+            "— из них на картинке: FIG-13–FIG-17, TAB-11–TAB-13",
             "Смотреть: Каждый лист; Текст листа; Рисунки; Таблицы.", "картинка:"])
         text = skeleton(self.work)[PAGES]
         self.assertTrue(text.startswith("# Журнал: с. 1–6\n\nФормат: "))
@@ -207,12 +207,11 @@ class Skeleton(Temp):
             "Смотреть: Титульный лист (с. 1).", "картинка:"])
         self.assertEqual(self.block(2)[1:], [
             "Что на листе: лист начала работы (титул, задание, реферат); номер страницы.",
-            "Правила: PG-01, PG-07, FT-01, FT-03, FT-05, NUM-02, NUM-06, CLN-08, CLN-09 "
-            "— из них на картинке: CLN-08, CLN-09",
+            "Правила: PG-01, PG-07, FT-01, FT-03, FT-05, NUM-02, NUM-06, CLN-08, CLN-09",
             "Смотреть: Другие листы до первой части работы; Каждый лист.", "картинка:"])
         self.assertEqual(self.block(6)[1:], [
             "Что на листе: пустой лист.",
-            "Правила: PG-01, PG-04, PG-05, CLN-08, CLN-09 — из них на картинке: CLN-08, CLN-09",
+            "Правила: PG-01, PG-04, PG-05, CLN-08, CLN-09",
             "Смотреть: Каждый лист.", "картинка:"])
 
     def test_the_work_file(self):
@@ -365,8 +364,10 @@ class Complete(Temp):
         self.assertEqual(got.problems, [])
         self.assertEqual(got.looked, {})                          # nothing to say of a picture that is not
         self.assertEqual(got.reasons[(5, "FIG-13")], "картинки листов не построены")
+        # CLN-08 lives on the text search, not on the picture: the filled journal speaks of it
+        # even without pictures; TTL-06 and FIG-13 need the eye and stay unverified
         self.assertEqual({rule: got.with_status(UNVERIFIED).get(rule) for rule in ("TTL-06", "CLN-08", "FIG-13", "EQ-03")},
-                         {"TTL-06": [1], "CLN-08": [2, 3, 4, 5, 6], "FIG-13": [5], "EQ-03": None})
+                         {"TTL-06": [1], "CLN-08": None, "FIG-13": [5], "EQ-03": None})
         texts = kit.filled(work)
         texts[PAGES] = texts[PAGES].replace("## с. 5\n", "## с. 5\nкартинка: смотрел\n")
         kit.write_journal(work, texts)

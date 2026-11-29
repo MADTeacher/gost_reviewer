@@ -50,7 +50,15 @@ def build(work_dir, journal: Journal) -> tuple[str, dict]:
             f"{len(looked)} из {len(pages) if pictures else 0}" + ("" if pictures else " (картинок нет)") + ".",
             f"- **Замечания:** грубых — {len(major)}, мелких — {len(minor)}; под вопросом — правил "
             f"{len({rule for _page, rule, _what in doubts})}; заметок вне правил — "
-            f"{len(journal.notes)}; правил не проверено — {len({rule for _page, rule in unverified})}.", ""]
+            f"{len(journal.notes)}; правил не проверено — {len({rule for _page, rule in unverified})}."]
+    run = data.get("express")
+    if isinstance(run, dict):
+        audit = run.get("audit") or []
+        out.append("- **Режим:** экспресс — измеримое решено кодом по паспортам листов; зрительное "
+                   "взято кропами (" + str(run.get("crops") or 0) + " шт.) и аудитом "
+                   + ("с. " + ", с. ".join(str(p) for p in audit) if audit else "без листов")
+                   + f" (зерно {run.get('seed')}); полная листовая проверка — навык gost-review.")
+    out.append("")
     out += _findings("Грубые нарушения", major)
     out += _findings("Мелкие замечания", minor)
     out += _doubts(doubts)
