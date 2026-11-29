@@ -4,9 +4,11 @@ PyMuPDF (``tests/pdfmk.py``); rendering through Word is tested only where Word i
 import contextlib
 import io
 import json
+import os
 import struct
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 
 import tests  # noqa: F401  (puts scripts/ on sys.path)
@@ -413,9 +415,12 @@ class FileOnly(unittest.TestCase):
         code, out, err = command("extract", str(self.dir / "course.docx"), "--work-dir", str(self.work_dir),
                                  "--no-render", "--json")
         self.assertEqual(code, 0)
-        self.assertEqual(json.loads(out)["notes"], ["Страницы не отрендерены (--no-render): листы не измерены, "
-                                                    "номера страниц приблизительные — по разрывам файла.",
-                                                    "Изображения страниц не построены: нет отрендеренных страниц."])
+        self.assertEqual(json.loads(out)["notes"],
+                         [f"Каталог «{self.work_dir}» уже содержит результаты проверки — они перезаписываются. "
+                          "Каждой проверке — свой каталог: запустите команду без --work-dir.",
+                          "Страницы не отрендерены (--no-render): листы не измерены, "
+                          "номера страниц приблизительные — по разрывам файла.",
+                          "Изображения страниц не построены: нет отрендеренных страниц."])
 
     def test_a_damaged_word_file(self):
         broken = self.dir / "broken.docx"
@@ -461,6 +466,66 @@ class ThroughWord(unittest.TestCase):
         made = extraction.zoom(self.work_dir, 6, rows=(1, 1))
         self.assertEqual(Path(made["path"]).name, "page-06-rows-1.png")
         self.assertGreater(Path(made["path"]).stat().st_size, 1000)
+
+
+class RunDir(unittest.TestCase):
+    """The directory a check owns when ``--work-dir`` is not given: one per check, so the
+    results of the earlier checks are never overwritten."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.when = datetime(2026, 11, 29, 17, 6, 5)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_name(self):
+        made = extraction.run_dir(Path("Лежев_ВКР (1).docx"), when=self.when, root=self.root)
+        self.assertEqual(made, self.root / "2026-11-29 17-06-05 Лежев_ВКР (1)")
+        self.assertFalse(made.exists())                  # only the name; the caller makes the folder
+
+    def test_taken_name_gets_a_number(self):
+        extraction.run_dir(Path("work.docx"), when=self.when, root=self.root).mkdir(parents=True)
+        second = extraction.run_dir(Path("work.docx"), when=self.when, root=self.root)
+        self.assertEqual(second.name, "2026-11-29 17-06-05 work (2)")
+        second.mkdir(parents=True)
+        self.assertEqual(extraction.run_dir(Path("work.docx"), when=self.when, root=self.root).name,
+                         "2026-11-29 17-06-05 work (3)")
+
+    def test_bad_signs_and_long_names(self):
+        made = extraction.run_dir(Path('a<b:c"d|e?f*g*h.pdf'), when=self.when, root=self.root)
+        self.assertEqual(made.name, "2026-11-29 17-06-05 a_b_c_d_e_f_g_h")
+        long = "у" * 100
+        made = extraction.run_dir(Path(long + ".pdf"), when=self.when, root=self.root)
+        self.assertEqual(made.name, f"2026-11-29 17-06-05 {long[:extraction.MAX_NAME]}")
+
+
+@unittest.skipUnless(HAVE_PDF, NEED)
+class DefaultDir(unittest.TestCase):
+    """``extract`` without ``--work-dir`` writes into a directory of its own under the current
+    folder; writing into a folder that already holds a check says so in its notes."""
+
+    def test_extract_makes_its_own_dir(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = mk.work_pdf(Path(tmp) / "course.pdf")
+            old = os.getcwd()
+            os.chdir(tmp)
+            try:
+                work = extraction.extract(pdf, dpi=LOW)
+            finally:
+                os.chdir(old)
+            self.assertEqual(work.work_dir.parent.parent, Path(tmp))
+            self.assertEqual(work.work_dir.parent.name, extraction.RUNS)
+            self.assertTrue((work.work_dir / extraction.WORK).is_file())
+
+    def test_rerun_into_the_same_dir_warns(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = mk.work_pdf(Path(tmp) / "course.pdf")
+            first = extraction.extract(pdf, work_dir=Path(tmp) / "w", dpi=LOW)
+            self.assertFalse(any("перезаписываются" in note for note in first.notes))
+            again = extraction.extract(pdf, work_dir=Path(tmp) / "w", dpi=LOW)
+            self.assertTrue(any("перезаписываются" in note for note in again.notes))
 
 
 if __name__ == "__main__":

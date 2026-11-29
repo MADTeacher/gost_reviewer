@@ -75,7 +75,8 @@ def _command(argv: list) -> int:
     if name == "extract":
         parser.add_argument("file", help="файл работы: .docx, .doc, .rtf или .pdf")
         parser.add_argument("--work-dir", metavar="DIR",
-                            help="каталог работы (без него — временный каталог, его путь печатается)")
+                            help="каталог работы; без него каждой проверке даётся свой — "
+                                 "gost-review/дата время имя файла/ (путь печатается)")
         parser.add_argument("--kind", choices=KINDS, help="вид работы, если титульный лист его не выдаёт")
         parser.add_argument("--no-render", action="store_true",
                             help="не рендерить документ Word: листы не измерены, страницы приблизительные")
@@ -113,7 +114,8 @@ def _command(argv: list) -> int:
     elif name == "express":
         parser.add_argument("file", help="файл работы: .docx, .doc, .rtf или .pdf")
         parser.add_argument("--work-dir", metavar="DIR",
-                            help="каталог работы (без него — временный каталог, его путь печатается)")
+                            help="каталог работы; без него каждой проверке даётся свой — "
+                                 "gost-review/дата время имя файла/ (путь печатается)")
         parser.add_argument("--kind", choices=KINDS, help="вид работы, если первые листы его не выдают")
         parser.add_argument("--no-render", action="store_true",
                             help="не рендерить документ Word: листы не измерены, кропов не будет")

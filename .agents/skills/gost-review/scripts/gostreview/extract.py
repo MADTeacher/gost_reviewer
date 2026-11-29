@@ -11,6 +11,9 @@ by page, looking at the picture of the page and reading its passport. What is wr
                              the headings, the captions, the references
     work.json                the same as data — for ``find`` and ``zoom``
 
+Without ``--work-dir`` a check gets a directory of its own — ``RUNS/<date and time> <name of
+the work>/`` under the current folder — so one check never overwrites the results of another.
+
 Nothing here is called a fault. A line of a passport is a measurement; a word of the index is
 «похоже на …» with the place where it was found.
 """
@@ -19,8 +22,8 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import tempfile
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 
 from . import docxfacts, render, stitch
@@ -35,6 +38,9 @@ from .textutil import edge, plural
 KINDS = ("lab", "practice", "course", "thesis")
 OOXML = (".docx", ".dotx", ".docm", ".dotm")       # zip containers the DOCX reader understands
 INPUTS = OOXML + render.WORD_INPUTS + (".pdf",)
+RUNS = "gost-review"      # where the checks live without ``--work-dir``: one folder per check
+RUN_STAMP = "%Y-%m-%d %H-%M-%S"
+MAX_NAME = 60             # the name of the work in the folder of a check is kept within this
 WORK = "work.json"
 DOCUMENT = "document.md"
 PASSPORTS = "passport"
@@ -117,10 +123,27 @@ def rows(sheets: dict) -> dict:
     return out
 
 
+def run_dir(path: Path, when: datetime | None = None, root: Path | None = None) -> Path:
+    """The directory one check owns: ``RUNS/<date and time> <name of the work>/`` under the
+    current folder (or under ``root``). One per check, so the results of earlier checks stay
+    where they were; a name already taken gets « (2)», « (3)», … ``when`` and ``root`` are
+    there for the tests."""
+    stamp = (when or datetime.now()).strftime(RUN_STAMP)
+    stem = re.sub(r"\s+", " ", re.sub(r"[<>:\"/\\|?*\x00-\x1f]", "_", path.stem)).strip(" .")
+    name = f"{stamp} {stem[:MAX_NAME].rstrip()}" if stem else stamp
+    base = (root or Path.cwd() / RUNS) / name
+    n = 2
+    while base.exists():
+        base = (root or Path.cwd() / RUNS) / f"{name} ({n})"
+        n += 1
+    return base
+
+
 def extract(path, kind: str | None = None, work_dir=None, png: bool = True, layout: bool = True,
             dpi: int = render.PNG_DPI) -> Work:
     """Reads one file and writes its work directory. ``layout`` renders a Word document through
-    Word to measure its pages; ``png`` also writes the pages as pictures for the one who looks."""
+    Word to measure its pages; ``png`` also writes the pages as pictures for the one who looks.
+    Without ``work_dir`` the check gets a directory of its own (``run_dir``)."""
     path = Path(path)
     if not path.is_file():
         raise InputError(f"файл не найден: {path}")
@@ -129,9 +152,12 @@ def extract(path, kind: str | None = None, work_dir=None, png: bool = True, layo
         raise InputError(f"«{path.name}»: поддерживаются файлы .docx, .doc, .rtf и .pdf")
     if kind is not None and kind not in KINDS:
         raise InputError(f"--kind: одно из {', '.join(KINDS)}")
-    work_dir = Path(work_dir) if work_dir else Path(tempfile.mkdtemp(prefix="gost-review-"))
+    work_dir = Path(work_dir) if work_dir else run_dir(path)
     work_dir.mkdir(parents=True, exist_ok=True)
     notes: list[str] = []
+    if (work_dir / WORK).exists():
+        notes.append(f"Каталог «{work_dir}» уже содержит результаты проверки — они перезаписываются. "
+                     "Каждой проверке — свой каталог: запустите команду без --work-dir.")
     reader: PdfReader | None = None
     pdf: Path | None = None
     doc = layer = None
