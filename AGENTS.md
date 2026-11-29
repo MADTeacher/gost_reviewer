@@ -14,9 +14,13 @@
     `indexes/` (словарь и абзац `unit.py`, сбор `core.py`, рендер
     `document.md` — `document_md.py`), решения кода — пакет `verdicts/`
     (`checks/` — проверки по группам правил, `compute.py`, `journal_writer.py`)
-    и `express.py`, отчёт
-    (`build_report.py`), правила в коде — пакет `rules_meta/` (база правил
-    `base.py`, места проверки `looked.py`, функции `__init__.py`) и `spec.py`;
+    и `express.py`, отчёт (`build_report.py`), правила в коде — пакет
+    `rules_meta/` (база правил `base.py`, места проверки `looked.py`, функции
+    `__init__.py`) и `spec.py`, чтение PDF — пакет `pdf_model/` (гарнитуры
+    `fonts.py`, строка листа `lines.py`, рисунки и таблицы `tables.py`,
+    `reader.py`), чтение DOCX (`docx_model.py`, `ooxml.py`), паспорта листов —
+    пакет `pagesheet/` (словарь строки `lines.py`, `passports.py`, стык файла
+    с листом `couple.py`, markdown паспорта `sheet_md.py`);
   - `references/` — правила (`rules.md`), чек-лист листа (`page_checklist.md`),
     промпты подагентов (`batch_prompt.md`), источники (`SOURCES.md`),
     требования как данные (`spec.json`);
