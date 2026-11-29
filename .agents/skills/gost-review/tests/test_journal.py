@@ -64,11 +64,13 @@ class Words(unittest.TestCase):
 
     def test_under_question_in_any_spelling(self):
         text = "## с. 3\nПод вопросом: FT-01 — курсив\n- не уверен: FT-02 — мельче\n* Сомнение: FT-03\n"
+        text += "Под вопрос: FT-04 — как его пишет локальная модель, потеряв окончание\n"
         got, wrong = parse(text, "a.md")
         self.assertEqual(wrong, [])
         self.assertEqual([(block, key, value) for _at, block, key, value in got],
                          [(3, "block", ""), (3, "doubt", "FT-01 — курсив"), (3, "doubt", "FT-02 — мельче"),
-                          (3, "doubt", "FT-03")])
+                          (3, "doubt", "FT-03"),
+                          (3, "doubt", "FT-04 — как его пишет локальная модель, потеряв окончание")])
 
 
 class Parse(unittest.TestCase):
@@ -118,6 +120,36 @@ class Parse(unittest.TestCase):
             "правила PG-99 нет в базе (группа PG: PG-01–PG-08)",
             "«PG-01–FT-03» — диапазон внутри одной группы: PG-04–PG-08",
             "«стр. 3» — не номер правила (так: PG-02 или PG-04–PG-08)"])     # as it was written
+
+    def test_rules_named_first_and_several_decisions_in_a_line(self):
+        """A model weaker at following the format names the rules first («PG-01, PG-02 — в порядке —
+        формат A4»), writes several decisions into one line and two findings into one — the lines are
+        read all the same. A line without a status word is not understood, as before."""
+        text = ("## с. 5\nPG-01, PG-02 — в порядке — формат A4; поля в норме\n"
+                "FT-01–FT-04 — в порядке\nHD-16 — под вопросом — после номера пробел\n"
+                "TAB-09 — не проверено — шапки на другом листе\n"
+                "в порядке: TTL-01 — бланк ГУАП; TTL-02 — строки на месте; TTL-03 — поля заполнены\n"
+                "замечание: TYP-01 | ¶48 | двойной пробел | «а  б»; замечание: CLN-04 | ¶25 | заглушка | «фамилия»\n"
+                "под вопросом: FT-03 | паспорт: Times New Roman 9,0 — подсказки бланка\n"
+                "TAB-06 | стр. 92 | строки «Продолжение таблицы» нет | «Таблица 1»\n"
+                "PG-01: формат A4\n")
+        got, wrong = parse(text, "a.md")
+        self.assertEqual(wrong, ["journal/a.md:10: строка не понята — нет ключа (картинка, в порядке, замечание, "
+                                 "под вопросом, неприменимо, не проверено, заметка, вид работы): «PG-01: формат A4»"])
+        self.assertEqual([(key, value) for _at, _block, key, value in got], [
+            ("block", ""),
+            ("ok", "PG-01, PG-02 — формат A4; поля в норме"),
+            ("ok", "FT-01–FT-04"),
+            ("doubt", "HD-16 — после номера пробел"),
+            ("unverified", "TAB-09 — шапки на другом листе"),
+            ("ok", "TTL-01 — бланк ГУАП"), ("ok", "TTL-02 — строки на месте"), ("ok", "TTL-03 — поля заполнены"),
+            ("finding", "TYP-01 | ¶48 | двойной пробел | «а  б»"), ("finding", "CLN-04 | ¶25 | заглушка | «фамилия»"),
+            ("doubt", "FT-03 | паспорт: Times New Roman 9,0 — подсказки бланка"),
+            ("finding", "TAB-06 | стр. 92 | строки «Продолжение таблицы» нет | «Таблица 1»")])
+        self.assertEqual(because("FT-03 | паспорт: Times New Roman 9,0 — подсказки бланка"),
+                         ("FT-03", "паспорт: Times New Roman 9,0 — подсказки бланка"))
+        self.assertEqual(because("FT-04 — нет абзацев (запись «а | б» — таблица)"),
+                         ("FT-04", "нет абзацев (запись «а | б» — таблица)"))       # a bar after the dash
 
 
 class Temp(unittest.TestCase):

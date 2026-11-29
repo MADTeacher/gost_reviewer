@@ -65,7 +65,7 @@ KEYS = {                      # how a key may be written → what it is
     "картинка": "picture", "смотрел": "picture", "смотрели": "picture",
     "в порядке": "ok", "порядке": "ok", "ok": "ok",
     "замечание": "finding", "замечания": "finding",
-    "под вопросом": "doubt", "вопрос": "doubt", "сомнение": "doubt",
+    "под вопросом": "doubt", "под вопрос": "doubt", "вопрос": "doubt", "сомнение": "doubt",
     "не уверен": "doubt", "не уверены": "doubt", "спорно": "doubt", "doubt": "doubt",
     "неприменимо": "na", "не применимо": "na", "na": "na",
     "не проверено": "unverified", "непроверено": "unverified", "не проверил": "unverified",
@@ -77,6 +77,19 @@ REMARKS = ("паспорт", "что на листе", "правила", "смо
 PAGE_HEAD = re.compile(r"^##\s*(?:с\.|стр\.|страница|лист)\s*(\d+)\s*$", re.I)
 WORK_HEAD = re.compile(r"^##\s*(?:вся работа(?:\s+целиком)?|работа целиком|работа|вся)\s*$", re.I)
 RULE = re.compile(r"^([A-Z]{2,3})[- ]?(\d{1,2})(?:\s*(?:–|—|-|\.\.)\s*(?:([A-Z]{2,3})[- ]?)?(\d{1,2}))?$")
+# A rule or a list of them, as a line of the journal begins when the one who checks names the rules
+# first: «PG-01, PG-02 — в порядке — формат A4» (a model weaker at following the format writes so)
+IDS = r"[A-ZАВСЕНКМОРТХУ]{2,3}[-–]?\d{1,2}(?:\s*(?:,|;|–|—|-|\|)\s*(?:[A-ZАВСЕНКМОРТХУ]{2,3}[-–]?)?\d{1,2})*"
+KEY_WORDS = r"в порядке|замечани[ея]|под вопросом|под вопрос|неприменимо|не проверено|не уверен[аи]?"
+RULES_FIRST = re.compile(r"^(?P<ids>" + IDS + r")\s*(?:—|–|-|\|)\s*(?P<key>" + KEY_WORDS + r")\b"
+                         r"(?:\s*[-—–:|]\s*(?P<rest>.*))?$", re.I)
+# «в порядке: TTL-01 — бланк; TTL-02 — из document.md»: one line, several decisions
+NEXT_DECISION = re.compile(r";\s*(?=[A-ZАВСЕНКМОРТХУ]{2,3}-\d{1,2}"
+                           r"(?:\s*(?:,|–|-)\s*(?:[A-ZАВСЕНКМОРТХУ]{2,3}[-–])?\d{1,2})*\s*(?:—|–|\|))")
+NEXT_FINDING = re.compile(r";\s*замечани[ея]\s*:")
+# «TAB-06 | стр. 92 | строки «Продолжение таблицы» нет | «…»»: a finding whose key was left out — the
+# rules, then the place, then what is wrong
+BARE_FINDING = re.compile(r"^(?P<ids>" + IDS + r")\s*\|\s*(?=[^|]*\|)", re.I)
 # Cyrillic letters typed instead of Latin ones look alike; the numbers of the rules are Latin
 ALIKE = str.maketrans("АВСЕНКМОРТХУ", "ABCEHKMOPTXY")
 LOOKED_WORDS = ("смотрел", "смотрели", "открыл", "открыли", "просмотрел", "просмотрели", "да", "ok", "ок")
@@ -304,6 +317,11 @@ def parse(text: str, name: str) -> tuple[list[tuple[str, object, str, str]], lis
             continue
         if line.startswith(("#", ">")):
             continue
+        turned = RULES_FIRST.match(line)
+        if turned:                       # the rules named first — the line is turned as the format has it
+            line = f"{turned.group('key')}: {turned.group('ids')} — {turned.group('rest') or ''}".rstrip(" —")
+        elif BARE_FINDING.match(line):   # a finding without its key
+            line = "замечание: " + line
         key, sep, value = line.partition(":")
         what = KEYS.get(" ".join(key.strip().lower().split()))
         if not sep or not what:
@@ -318,7 +336,16 @@ def parse(text: str, name: str) -> tuple[list[tuple[str, object, str, str]], lis
         value = value.strip()
         if not value:
             continue                 # a key without a word — the line of the skeleton as it is — says nothing
-        out.append((at, block, what, value))
+        if what in ("ok", "na", "doubt", "unverified"):
+            for piece in NEXT_DECISION.split(value):
+                if piece.strip():
+                    out.append((at, block, what, piece.strip()))
+        elif what == "finding":
+            for piece in NEXT_FINDING.split(value):
+                if piece.strip():
+                    out.append((at, block, what, piece.strip()))
+        else:
+            out.append((at, block, what, value))
     return out, problems
 
 
@@ -366,7 +393,7 @@ def said_pages(where: str) -> list[int] | None:
 NEXT_RULE = re.compile(r"^(?:[A-Z]{2,3}[-–— ]?\d|\d{1,2}(?:\s*[,;]|$))", re.I)   # a number of a rule; Latin
 # letters only — a Russian word of three letters before a number («все 26 шагов 1,50») is a reason
 DASH = re.compile(r"[—–-]")
-CUT = " \t—–-:"     # what may stand between a list and the words about it
+CUT = " \t—–-:|"     # what may stand between a list and the words about it
 
 
 def because(value: str, colon: bool = False) -> tuple[str, str]:
@@ -379,6 +406,10 @@ def because(value: str, colon: bool = False) -> tuple[str, str]:
             and not NEXT_RULE.match(value[m.end():].lstrip())]
     if colon:
         cuts += [m.start() for m in re.finditer(":", value)]
+    else:
+        bar = value.find("|")          # «под вопросом: FT-03 | паспорт: …» — the reason behind a bar
+        if bar != -1:
+            cuts.append(bar)
     if not cuts:
         return value, ""
     cut = min(cuts)
