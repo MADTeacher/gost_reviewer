@@ -10,7 +10,8 @@
 - `.agents/skills/gost-review/` — основной навык и **источник истины**:
   - `scripts/gostreview/` — пакет: извлечение (`extract.py`), журнал
     (`journal.py`), решения кода (`verdicts.py`, `express.py`), отчёт
-    (`build_report.py`), правила в коде (`rules_meta.py`, `spec.py`);
+    (`build_report.py`), правила в коде — пакет `rules_meta/` (база правил
+    `base.py`, места проверки `looked.py`, функции `__init__.py`) и `spec.py`;
   - `references/` — правила (`rules.md`), чек-лист листа (`page_checklist.md`),
     промпты подагентов (`batch_prompt.md`), источники (`SOURCES.md`),
     требования как данные (`spec.json`);
