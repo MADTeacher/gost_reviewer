@@ -787,7 +787,7 @@ def check_hd(ctx: Context) -> list[Line]:
         dotted = bool(m.get("dotted"))
         if "HD-08" in looked:
             out.append(Line(page, "HD-08", FINDING if dotted else OK,
-                            f"после номера точка: «{u.text[:40]}»" if dotted
+                            "после номера точка" if dotted
                             else "после номера точки нет", f"стр. {u.top}",
                             u.text[:40] if dotted else None))
         if m.get("after") and "HD-16" in looked:
