@@ -118,3 +118,50 @@ class Faults(unittest.TestCase):
     def test_the_journal_of_a_broken_work_still_loads(self):
         verdicts.write_journal(self.work, self.verdicts, audit=[])
         self.assertEqual(journals.load(self.dir / "broken").problems, [])
+
+
+@unittest.skipUnless(HAVE_PDF, NEED)
+class SpoiledContents(unittest.TestCase):
+    """The contents names other pages than its parts stand on: TOC-03 must be said. This branch
+    once hid a NameError («min(w)») — the mismatch is the very case that ran it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name)
+
+        class OtherPages(mk.Work):
+            def contents(self):
+                # typed by hand: short leaders, the lines do not end at one edge — the page layer
+                # glues them into paragraphs of two and three lines
+                self.w.new_page()
+                self.w.centred("СОДЕРЖАНИЕ", bold=True)
+                for title, page, level in self.h.TOC_ENTRIES:
+                    self.w.line(f"{title}{'.' * 20}{page + 2}", x=mk.LEFT + level * 0.7 * mk.CM)
+
+        cls.work = extraction.extract(OtherPages().build(cls.dir / "work.pdf"), None,
+                                      cls.dir / "w", png=False)
+        cls.verdicts = verdicts.compute(cls.work)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_the_mismatch_is_said(self):
+        line = next(one for one in self.verdicts.lines
+                    if one.rule == "TOC-03" and one.status == FINDING)
+        self.assertIsNone(line.page)                     # a rule of the whole work
+        self.assertIn("ВВЕДЕНИЕ", line.words)            # «ВВЕДЕНИЕ» — 5, фактически 3
+        self.assertIn("— 5, фактически 3", line.words)
+
+    def test_the_rest_of_the_contents_is_judged_as_usual(self):
+        said = {(one.rule, one.status) for one in self.verdicts.lines
+                if one.rule.startswith("TOC")}
+        self.assertIn(("TOC-02", OK), said)              # every part is named
+        self.assertIn(("TOC-04", OK), said)              # the named pages still go ascending
+        self.assertIn(("TOC-05", OK), said)              # every entry stands in the work
+        self.assertNotIn(("TOC-03", OK), said)
+
+    def test_the_journal_of_a_broken_work_still_loads(self):
+        verdicts.write_journal(self.work, self.verdicts, audit=[])
+        self.assertEqual(journals.load(self.dir / "w").problems, [])
