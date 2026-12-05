@@ -196,6 +196,8 @@ def extract(path, kind: str | None = None, work_dir=None, png: bool = True, layo
                 else:
                     try:
                         pdf = Path(render.to_pdf(copy, work_dir, copied=True))
+                    except render.NoRenderer:
+                        raise                      # the user must make a PDF by hand: the review stops
                     except render.RenderError as exc:
                         notes.append(str(exc))
             if ext in OOXML:

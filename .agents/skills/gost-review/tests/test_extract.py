@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 
 import tests  # noqa: F401  (puts scripts/ on sys.path)
 from tests import helpers as h
@@ -129,6 +130,43 @@ class Pictures(unittest.TestCase):
 def mk_reader(pdf):
     from gostreview.pdf_model import PdfReader
     return PdfReader(str(pdf))
+
+
+class RenderChoice(unittest.TestCase):
+    """Word first, LibreOffice second, and a stop asking for a PDF made by hand."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = Path(self.tmp.name)
+        self.src = self.dir / "work.docx"
+        self.src.write_bytes(b"PK\x03\x04 not a real package")
+        self.work = self.dir / "work"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_no_renderer_stops_and_asks_for_a_pdf(self):
+        with mock.patch.object(render, "word_installed", return_value=False), \
+                mock.patch.object(render, "libreoffice", return_value=None):
+            with self.assertRaises(render.NoRenderer) as caught:
+                render.to_pdf(self.src, self.work)
+        self.assertIn("перевести работу в PDF", str(caught.exception))
+        self.assertIn("--no-render", str(caught.exception))
+
+    def test_libreoffice_when_word_fails(self):
+        def word_fails(copy, out, timeout):
+            raise render.RenderError("Word не смог открыть документ: COMException")
+
+        def office_writes(office, copy, out, work_dir, timeout):
+            out.write_bytes(b"%PDF-1.4")
+
+        with mock.patch.object(render, "word_installed", return_value=True), \
+                mock.patch.object(render, "_render_with_word", side_effect=word_fails), \
+                mock.patch.object(render, "libreoffice", return_value=r"C:\LibreOffice\soffice.exe"), \
+                mock.patch.object(render, "_render_with_libreoffice", side_effect=office_writes):
+            made = render.to_pdf(self.src, self.work)
+        self.assertEqual(Path(made), self.work / "render.pdf")
+        self.assertTrue(Path(made).is_file())
 
 
 @unittest.skipUnless(HAVE_PDF, NEED)

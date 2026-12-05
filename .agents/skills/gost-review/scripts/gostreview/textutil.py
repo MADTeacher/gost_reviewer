@@ -141,11 +141,18 @@ def code_shape(text: str) -> bool:
 
 
 def mixed_words(text: str) -> list[str]:
-    """Words that mix Cyrillic and Latin letters — usually look-alike typos."""
+    """Words that mix Cyrillic and Latin letters — usually look-alike typos.
+
+    Only a word whose Cyrillic letters are not outnumbered by Latin ones is a Russian
+    word with a stray Latin letter; an English word, a product name or a term (mostly
+    Latin) is left alone.
+    """
     out = []
     for m in re.finditer(r"[A-Za-zА-Яа-яЁё]+", text):
         word = m.group(0)
-        if re.search(r"[А-Яа-яЁё]", word) and re.search(r"[A-Za-z]", word):
+        cyr = len(re.findall(r"[А-Яа-яЁё]", word))
+        lat = len(re.findall(r"[A-Za-z]", word))
+        if cyr and lat and cyr >= lat:
             out.append(word)
     return out
 

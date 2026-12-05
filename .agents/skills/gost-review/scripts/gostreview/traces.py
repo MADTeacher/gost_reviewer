@@ -86,8 +86,13 @@ def found(text: str) -> list[tuple[str, str]]:
     add(FIELD_CODE, "code")
     add(QUESTION_ROWS, "questions")
     for m in WORD.finditer(text):
-        if CYRILLIC.search(m.group()) and LATIN.search(m.group()):
-            out.append((m.start(), NAMES["latin"], m.group()))
+        word = m.group()
+        cyr, lat = len(CYRILLIC.findall(word)), len(LATIN.findall(word))
+        # A mixed word is a Russian word with a stray Latin letter only when its Cyrillic
+        # letters are not outnumbered: an English word, a product name or a term (mostly
+        # Latin) is not a fault of «Latin letters inside a Russian word».
+        if cyr and lat and cyr >= lat:
+            out.append((m.start(), NAMES["latin"], word))
     # «№», «%» and the signs of comparison need what belongs to them; bracketed references
     # are not signs
     body = re.sub(r"\[[^\]]*\]", " ", text)

@@ -1,10 +1,15 @@
-"""Rendering: a DOCX to PDF through the installed Microsoft Word, and pages to PNG for the eye.
+"""Rendering: a DOCX to PDF through Word or LibreOffice, and pages to PNG for the eye.
 
-Word is the only renderer used: the pages of a document are what Word shows,
-and LibreOffice is not assumed to exist on the target machine. The document is
-copied into a work directory first, so Word never touches the student's file
-(no lock file next to it, nothing in «recent files»); it is opened read-only
-with macros disabled, and a macro-enabled ``.docm`` is refused altogether.
+The pages of a document are what its renderer shows. Microsoft Word is tried
+first — it is the reference layout — and LibreOffice second, when Word is not
+installed or cannot do the job (COM refused, its TEMP closed, a damaged file).
+When neither is available the review stops: the user is asked to convert the
+work to PDF by hand and the check restarts on that PDF.
+
+The document is copied into a work directory first, so the renderer never
+touches the student's file (no lock file next to it, nothing in «recent
+files»); it is opened read-only with macros disabled, and a macro-enabled
+``.docm`` is refused altogether.
 
 The pages are written as pictures for the one who checks them: a page in full,
 in a gutter to its left the numbers of the rows of its passport (``marks``);
@@ -18,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().with_name("docx_to_pdf.ps1")
@@ -25,6 +31,14 @@ WORD_INPUTS = (".docx", ".doc", ".dotx", ".rtf")     # what can be rendered thro
 REFUSED = (".docm", ".dotm")                          # documents with macros are not opened
 COPY = "gost-review-copy"                             # + the extension of the source: what Word opens
 PDF_NAME = "render.pdf"                                  # kept in the work directory: for zoom
+LO_NAMES = ("soffice", "libreoffice")                   # what a LibreOffice install may answer to
+LO_PATHS = (                                            # where the installer puts it
+    r"C:\Program Files\LibreOffice\program\soffice.exe",
+    r"C:\Program Files (x86)\LibreOffice\program\soffice.exe",
+    "/usr/bin/soffice",
+    "/usr/local/bin/soffice",
+    "/Applications/LibreOffice.app/Contents/MacOS/soffice",
+)
 PNG_DPI = 110
 ZOOM_DPI = 300                                          # a part of a page, to make out a glyph
 GUTTER_CM = 1.1                                         # the strip left of a page, for the numbers of its rows
@@ -36,6 +50,10 @@ RULE_COLOUR = (0.62, 0.68, 0.80)
 
 class RenderError(RuntimeError):
     """The pages could not be rendered; the review goes on without them."""
+
+
+class NoRenderer(RenderError):
+    """Neither Word nor LibreOffice could render the pages: the user must make a PDF by hand."""
 
 
 def pymupdf_available() -> bool:
@@ -60,6 +78,18 @@ def word_installed() -> bool:
             return True
     except OSError:
         return False
+
+
+def libreoffice() -> str | None:
+    """The LibreOffice executable, when one is installed; ``None`` otherwise."""
+    for name in LO_NAMES:
+        found = shutil.which(name)
+        if found:
+            return found
+    for path in LO_PATHS:
+        if Path(path).is_file():
+            return path
+    return None
 
 
 def _powershell() -> str:
@@ -99,8 +129,13 @@ def _drop_orphans(before: dict[int, str]) -> None:
 
 def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 240,
            copied: bool = False) -> str:
-    """Renders a Word document to ``work_dir/render.pdf`` and returns the path. ``copied``: ``src``
-    is already the copy standing in ``work_dir`` — it is not copied once more."""
+    """Renders a Word document to ``work_dir/render.pdf`` and returns the path.
+
+    Microsoft Word goes first; when it is absent or fails (COM refused, its TEMP
+    closed, a damaged file), LibreOffice is tried. ``copied``: ``src`` is already
+    the copy standing in ``work_dir`` — it is not copied once more. When neither
+    renderer can make the PDF, ``NoRenderer`` asks for a PDF made by hand.
+    """
     src, work_dir = Path(src), Path(work_dir)
     ext = src.suffix.lower()
     if ext in REFUSED:
@@ -108,15 +143,36 @@ def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 2
                           "и проверьте её")
     if ext not in WORD_INPUTS:
         raise RenderError(f"«{src.name}» — не документ Word")
-    if not word_installed():
-        raise RenderError("страницы не отрендерены: нужен установленный Microsoft Word "
-                          "(проверка идёт только по содержимому файла)")
-    _powershell()
     work_dir.mkdir(parents=True, exist_ok=True)
     copy = work_dir / (COPY + ext)
     if not copied:
         shutil.copyfile(src, copy)
     out = work_dir / PDF_NAME
+    errors: list[str] = []
+    if word_installed():
+        try:
+            _render_with_word(copy, out, timeout)
+            return str(out)
+        except RenderError as exc:
+            errors.append(str(exc))
+    office = libreoffice()
+    if office is not None:
+        try:
+            _render_with_libreoffice(office, copy, out, work_dir, timeout)
+            return str(out)
+        except RenderError as exc:
+            errors.append(str(exc))
+    tail = (" — остановитесь и попросите пользователя перевести работу в PDF "
+            "(Word, LibreOffice или онлайн), затем запустите проверку по PDF; "
+            "проверка без листов — с --no-render")
+    if errors:
+        raise NoRenderer("; ".join(errors) + tail)
+    raise NoRenderer("страницы не отрендерены: нет ни Microsoft Word, ни LibreOffice" + tail)
+
+
+def _render_with_word(copy: Path, out: Path, timeout: int) -> None:
+    """The Word half of ``to_pdf``: a hidden Word opened by PowerShell, its TEMP and COM as they are."""
+    _powershell()
     before = _word_windows()
     try:
         done = subprocess.run(
@@ -130,7 +186,43 @@ def to_pdf(src: str | os.PathLike, work_dir: str | os.PathLike, timeout: int = 2
     if done.returncode != 0 or not out.is_file():
         lines = [line.strip() for line in (done.stderr or "").splitlines() if line.strip()]
         raise RenderError("Word не смог открыть документ" + (f": {lines[-1][:160]}" if lines else ""))
-    return str(out)
+
+
+def _render_with_libreoffice(office: str, copy: Path, out: Path, work_dir: Path,
+                             timeout: int) -> None:
+    """The LibreOffice half of ``to_pdf``: a headless copy converted in an isolated profile.
+
+    The Windows launcher returns before the work is done, so the PDF is awaited
+    on disk. The profile stands in the work directory (it must be writable) and
+    is removed afterwards; the produced ``gost-review-copy.pdf`` becomes
+    ``render.pdf``.
+    """
+    profile = (work_dir / ".lo-profile").resolve()
+    profile.mkdir(parents=True, exist_ok=True)
+    produced = (work_dir / (copy.stem + ".pdf")).resolve()
+    if produced.exists():
+        produced.unlink()
+    deadline = time.monotonic() + timeout
+    done = None
+    try:
+        done = subprocess.run(
+            [office, f"-env:UserInstallation={profile.as_uri()}", "--headless", "--norestore",
+             "--convert-to", "pdf", "--outdir", str(work_dir.resolve()), str(copy.resolve())],
+            capture_output=True, text=True, errors="replace", timeout=timeout)
+        while time.monotonic() < deadline:
+            if produced.is_file() and produced.stat().st_size > 0:
+                break
+            time.sleep(0.5)
+    except subprocess.TimeoutExpired:
+        raise RenderError(f"LibreOffice не обработал документ за {timeout} с") from None
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
+    if not produced.is_file() or produced.stat().st_size == 0:
+        lines = [line.strip() for line in ((done.stderr if done else "") or "").splitlines()
+                 if line.strip()]
+        raise RenderError("LibreOffice не смог перевести документ в PDF"
+                          + (f": {lines[-1][:160]}" if lines else ""))
+    os.replace(produced, out)
 
 
 def _pymupdf():

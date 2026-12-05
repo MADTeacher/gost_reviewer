@@ -43,6 +43,12 @@ class Found(unittest.TestCase):
         self.assertEqual(found("Величина Xср равна пяти"),
                          [("латинская буква в русском слове", "Xср")])
 
+    def test_an_english_word_or_a_product_name_is_not_a_russian_word(self):
+        # «Оbsidian» begins with a Cyrillic О (U+041E) — mostly Latin, so it is left alone
+        self.assertEqual(found("Заметки ведутся в Оbsidian"), [])
+        self.assertEqual(found("Термины CPU, GPU и SaaS не переводят"), [])
+        self.assertEqual(found("Слово machine learning оставили как есть"), [])
+
     def test_signs_without_what_belongs_to_them(self):
         self.assertEqual(self.kinds("Документ № без числа и 50 % текста"), ["знак без значения"])
         self.assertEqual(self.kinds("Сравнение a >"), ["знак без значения"])      # nothing on the right
