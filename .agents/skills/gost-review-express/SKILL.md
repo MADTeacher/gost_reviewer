@@ -34,11 +34,25 @@ description: Экспресс-проверка ОФОРМЛЕНИЯ студен
 команда `express` (личные данные студента: не коммитить), `ЗАПУСК`:
 
 ```bash
-uv run --no-project --with pymupdf python -I "SKILL/scripts/gost_review.py"
+UV_CACHE_DIR="${TEMP:-/tmp}/uv-cache" uv run --no-project --with pymupdf python -I "SKILL/scripts/gost_review.py"
 ```
 
-Нет `uv` — `python -I "SKILL/scripts/gost_review.py"` (подробности и лечение ошибок
-запуска — в SKILL.md основного навыка, раздел 1; здесь то же самое).
+Кэш `uv` задан во временной папке намеренно: по умолчанию он лежит вне рабочей
+папки (в Windows — `%LOCALAPPDATA%\uv\cache`), а в песочнице с записью только в
+рабочую папку этот каталог закрыт, и `uv` падает с `Failed to initialize cache …
+Отказано в доступе`. В PowerShell то же самое:
+`$env:UV_CACHE_DIR = "$env:TEMP\uv-cache"`. Если и временная папка закрыта —
+`uv run --cache-dir .uv_cache …` (кэш внутри каталога запуска).
+
+Нет `uv` — `python -I "SKILL/scripts/gost_review.py"`; если и `python` не стартует
+(`No module named 'encodings'`, `Failed to import encodings module`) — установка
+Python повреждена, возьмите исправный Python 3.11+. Подробности и лечение ошибок
+запуска — в SKILL.md основного навыка, раздел 1; здесь то же самое.
+
+Проверить заранее, что из нужного на машине есть, — команда `doctor`, она есть и в
+этом навыке (пакет общий): `ЗАПУСК doctor` или `python -I "SKILL/scripts/gost_review.py" doctor`.
+Напечатает версию Python, наличие PyMuPDF, uv и Word/LibreOffice — и что это значит
+для проверки.
 
 | Шаг | Что делает агент | Команда |
 |---|---|---|
@@ -77,6 +91,13 @@ uv run --no-project --with pymupdf python -I "SKILL/scripts/gost_review.py"
 их нужно передать преподавателю (какие бывают — в SKILL.md основного навыка).
 `--kind` задаёт вид работы, если автоопределение сомнительно (иначе вид определяют
 первые листы — и его можно поправить строкой в `journal/eye.md`).
+
+Листы `.docx` рендерит Microsoft Word; если его нет или он не смог (отказ COM,
+закрытый TEMP, повреждённый файл), пробуется LibreOffice. Если нет ни того, ни
+другого, команда **останавливается** с `ОШИБКА: … переведите работу в PDF …` —
+остановитесь и попросите пользователя сохранить работу в PDF, затем запустите
+`express` по PDF; продолжать без листов нельзя (только с `--no-render` и по
+явному согласию).
 
 ## 2. Зрительный проход — один подагент
 

@@ -1,7 +1,7 @@
 """The commands: ``extract`` a work into a work directory (the default when a file is named),
 ``find`` a text in its pages, ``zoom`` a part of a page, ``journal`` — the journal as it begins,
 ``report`` — the report of the work from the filled journal, ``rules`` — the rule base and the
-check-list of a page."""
+check-list of a page, ``doctor`` — what of the machine the skill needs."""
 from __future__ import annotations
 
 import argparse
@@ -9,14 +9,14 @@ import json
 import sys
 from pathlib import Path
 
-from . import build_report, express as express_pass, extract as extraction, journal as journals, render
+from . import build_report, doctor, express as express_pass, extract as extraction, journal as journals, render
 from .pdf_model import NeedPyMuPDF
 from .rules_meta import checklist_markdown, rules_markdown
 from .textutil import plural
 
 KINDS = extraction.KINDS
 REPORT_NAME = build_report.REPORT
-COMMANDS = ("extract", "find", "zoom", "journal", "report", "rules", "express")
+COMMANDS = ("extract", "find", "zoom", "journal", "report", "rules", "express", "doctor")
 USAGE = f"""Использование:
   gost_review.py extract ФАЙЛ [--work-dir КАТАЛОГ] [--kind ВИД] [--no-render] [--no-png] [--dpi N] [--json]
   gost_review.py ФАЙЛ [те же параметры]      — то же, что extract
@@ -27,6 +27,7 @@ USAGE = f"""Использование:
   gost_review.py express ФАЙЛ [--work-dir КАТАЛОГ] [--kind ВИД] [--no-render] [--dpi N]
                          [--audit N] [--seed N] [--json]
   gost_review.py rules [--checklist]
+  gost_review.py doctor                      — что из нужного есть на машине (Python, PyMuPDF, uv, Word/LibreOffice)
 
 Виды работ: {", ".join(KINDS)}. Файл работы: .docx, .doc, .rtf, .pdf."""
 
@@ -66,6 +67,9 @@ WHAT = {
     "express": "Извлечь работу и решить измеримое кодом: журнал с готовыми решениями "
                "(journal/pages-auto.md и journal/eye.md) плюс зрительный пакет — кропы, аудит 1–2 "
                "листов и дайджест (express/eye-digest.md) для одного прохода проверяющего.",
+    "doctor": "Проверить установку навыка на этой машине: версию Python, наличие PyMuPDF, uv "
+              "и Word/LibreOffice — что найдено, чего не хватает и что это значит для проверки. "
+              "Ничего не меняет, в интернет не ходит.",
 }
 
 
@@ -140,6 +144,8 @@ def _command(argv: list) -> int:
             return _report(args)
         if name == "express":
             return _express(args)
+        if name == "doctor":
+            return _doctor(args)
         sys.stdout.write(checklist_markdown() if args.checklist else rules_markdown() + "\n")
         return 0
     except extraction.InputError as exc:
@@ -281,6 +287,14 @@ def _report(args) -> int:
     print(f"Отчёт: {target} — грубых {len(data['major'])}, мелких {len(data['minor'])}; листов описано "
           f"{len(journal.pages)}, картинки смотрелись на {looked}; правил не проверено "
           f"{len({one['rule'] for one in data['unverified']})}.")
+    return 0
+
+
+def _doctor(args) -> int:
+    facts = doctor.measure()
+    for item in doctor.items(facts):
+        print(item.line if item.good else f"Замечание: {item.line}")
+    print(f"Итог: {doctor.summary(facts)}")
     return 0
 
 
