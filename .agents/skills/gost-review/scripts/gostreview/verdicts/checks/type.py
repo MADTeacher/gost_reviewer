@@ -252,7 +252,7 @@ def check_typ_cln(ctx: Context) -> list[Line]:
         for u in ctx.index.by_page.get(page, ()):
             for name, quote in u.marks.get("traces") or ():
                 found.setdefault(name, []).append((u, quote))
-            for a, b in u.marks.get("torn") or ():
+            for _n, a, b in u.marks.get("torn") or ():   # (n, end of the line, start of the next)
                 found.setdefault("единица оторвана от числа", []).append((u, f"{a} | {b}"))
         for name, places in found.items():
             rule = trace_rule(name)

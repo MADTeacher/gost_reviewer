@@ -165,3 +165,32 @@ class SpoiledContents(unittest.TestCase):
     def test_the_journal_of_a_broken_work_still_loads(self):
         verdicts.write_journal(self.work, self.verdicts, audit=[])
         self.assertEqual(journals.load(self.dir / "w").problems, [])
+
+
+@unittest.skipUnless(HAVE_PDF, NEED)
+class TornUnit(unittest.TestCase):
+    """A paragraph whose line ends with a number and whose next line begins with its unit of
+    measure: TYP-05 must be said with both parts. The mark is planted as the index makes it —
+    the check once crashed unpacking that triple as a pair."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = Path(cls.tmp.name)
+        cls.pdf = mk.work_pdf(cls.dir / "course.pdf", "course")
+        cls.work = extraction.extract(cls.pdf, None, cls.dir / "torn", png=False)
+        unit = next(u for u in cls.work.index.units
+                    if u.page > 1 and not u.in_table and not u.marks)
+        unit.marks["torn"] = [(0, "20", "мм")]
+        cls.page = unit.page
+        cls.verdicts = verdicts.compute(cls.work)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_typ05_is_said_with_both_parts(self):
+        said = [one for one in self.verdicts.lines
+                if one.rule == "TYP-05" and one.status == FINDING and one.page == self.page]
+        self.assertTrue(said)
+        self.assertIn("20 | мм", said[0].quote)
