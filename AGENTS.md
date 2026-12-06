@@ -27,8 +27,9 @@
   - `tests/` — unittest-проверки навыка; фикстуры генерируются на лету
     (`tests/pdfmk.py`, `tests/helpers.py`).
 - `.agents/skills/gost-review-express/` — экспресс-навык. Его
-  `scripts/gostreview/` и `references/spec.json` — **вендор-копия** пакета
-  основного навыка: экспресс самодостаточен и не ходит за файлами соседа.
+  `scripts/gostreview/` и `references/spec.json`, `page_checklist.md`,
+  `rules.md`, `passport.md` — **вендор-копия** основного навыка: экспресс
+  самодостаточен и не ходит за файлами соседа.
 - `АиСД/`, `*.docx` в корне — работы студентов для отладки; `gost-review/` —
   результаты проверок. Всё это личные данные, в git не попадает (`.gitignore`).
 

@@ -1,7 +1,8 @@
 """Vendors the scripts of this skill into the express skill: the express skill must stand on its
 own — the harness may forbid an activated skill the scripts of another skill. The copy is the
-package of this skill as it is, plus ``references/spec.json`` the package reads; the test
-``tests/test_express.py::Sync`` fails the moment the two drift apart.
+package of this skill as it is, plus the references the checker reads: ``spec.json`` (the
+package reads it) and ``page_checklist.md``, ``rules.md``, ``passport.md`` (the checker looks
+them up); the test ``tests/test_express.py::Sync`` fails the moment the two drift apart.
 
     python tests/sync_express.py           (from the folder of the gost-review skill)
 """
@@ -11,10 +12,11 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
 EXPRESS = SKILL.parent / "gost-review-express"
+VENDORED_REFERENCES = ("spec.json", "page_checklist.md", "rules.md", "passport.md")
 
 
 def sync() -> list[str]:
-    """Copies ``scripts/`` and ``references/spec.json`` into the express skill. Returns what was
+    """Copies ``scripts/`` and the vendored references into the express skill. Returns what was
     written, as paths relative to the express skill."""
     if not EXPRESS.is_dir():
         raise SystemExit(f"нет каталога экспресс-навыка: {EXPRESS}")
@@ -26,8 +28,9 @@ def sync() -> list[str]:
                     ignore=shutil.ignore_patterns("__pycache__"))
     written += [p.relative_to(EXPRESS).as_posix() for p in target_scripts.rglob("*") if p.is_file()]
     (EXPRESS / "references").mkdir(exist_ok=True)
-    shutil.copyfile(SKILL / "references" / "spec.json", EXPRESS / "references" / "spec.json")
-    written.append("references/spec.json")
+    for name in VENDORED_REFERENCES:
+        shutil.copyfile(SKILL / "references" / name, EXPRESS / "references" / name)
+        written.append(f"references/{name}")
     return sorted(written)
 
 

@@ -8,6 +8,7 @@ from pathlib import Path
 
 import tests  # noqa: F401  (puts scripts/ on sys.path)
 from tests import pdfmk as mk
+from tests.sync_express import VENDORED_REFERENCES
 from gostreview import build_report, express, extract as extraction, journal as journals, verdicts
 
 try:
@@ -109,12 +110,13 @@ class Sync(unittest.TestCase):
                         if "__pycache__" not in p.parts and p.is_file()
                         and p.relative_to(EXPRESS_SKILL).as_posix() != "SKILL.md"
                         and not p.relative_to(EXPRESS_SKILL).as_posix().startswith("references/eye_prompt.md"))
-        expected = sorted(mine + ["references/spec.json"])
+        expected = sorted(mine + [f"references/{name}" for name in VENDORED_REFERENCES])
         self.assertEqual(theirs, expected,
                          "состав копии не тот — запустите python tests/sync_express.py")
         for rel in mine:
             self.assertEqual((EXPRESS_SKILL / rel).read_bytes(), (SKILL / rel).read_bytes(),
                              f"{rel} разошёлся с пакетом навыка — запустите python tests/sync_express.py")
-        self.assertEqual((EXPRESS_SKILL / "references" / "spec.json").read_bytes(),
-                         (SKILL / "references" / "spec.json").read_bytes(),
-                         "references/spec.json разошёлся — запустите python tests/sync_express.py")
+        for name in VENDORED_REFERENCES:
+            self.assertEqual((EXPRESS_SKILL / "references" / name).read_bytes(),
+                             (SKILL / "references" / name).read_bytes(),
+                             f"references/{name} разошёлся — запустите python tests/sync_express.py")
